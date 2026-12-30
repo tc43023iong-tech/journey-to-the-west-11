@@ -1164,6 +1164,61 @@ body{background-color:#F8ECD2;background-image:
   .speed-label{font-size:20px;margin-right:0}
   .speed-btn{flex:1;padding:9px 8px;font-size:21px}
 }
+
+/* ===== 播放按鈕縮小一半・貼住文字同一行；題目字體明顯大過選項 ===== */
+.playbtn.tri:not(.vplay),.guess-card .scaffold-card .playbtn.tri,.sline .spk,.shadow-line .spk{
+  width:36px;height:36px;min-width:36px;min-height:36px;flex:none;
+  font-size:15px;padding:0 0 0 3px;align-self:center}
+.playbtn.listen-big:not(.tri){font-size:20px;padding:10px 24px}
+.hero .playbtn.tri{margin-bottom:0}
+.hero .playbtn.tri::after{display:none}
+.hero-line{align-items:center}
+.guess-q,.scaffold-card,.para,.moral-row,.kind-final,.homework-card,.model-answer,.read-qa{gap:12px}
+.qrow{display:flex;align-items:center;gap:12px}
+.qrow .eq{flex:1;min-width:0;margin:12px 0 16px}
+.life-sent-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.life-card .life-sent{margin:0}
+.listen-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.listen-row .game-instr{margin:0}
+.scene-listen{align-items:center;gap:12px;justify-content:flex-start;background:#FFF1DC;border:2px solid #E8C99A;border-radius:14px;padding:14px 18px}
+.scene-listen .scene-ans{flex:1;min-width:0;margin:0;font-size:clamp(22px,2.8vw,27px);font-weight:700;line-height:1.55;color:#7E3324}
+@media(max-width:860px){
+  .moral-row{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .moral-row img{flex:1 1 100%;width:100%}
+  .moral-row .moral-main{flex:1;min-width:0}
+  .moral-row .playbtn{align-self:center}
+}
+@media(max-width:560px){
+  .playbtn.tri:not(.vplay),.sline .spk,.shadow-line .spk{width:34px;height:34px;min-width:34px;min-height:34px;font-size:14px}
+  .guess-card .scaffold-card .playbtn.tri{width:36px;height:36px;min-width:36px;min-height:36px;font-size:15px}
+}
+/* 題目 > 選項：每一部分統一層級 */
+.guess-q p{font-size:clamp(32px,3.8vw,42px)}
+.guess-card .vote .vword{font-size:clamp(24px,2.6vw,30px)}
+.scaffold-sent{font-size:clamp(28px,3.4vw,36px)}
+.qcard h3{font-size:clamp(30px,3.8vw,38px);font-weight:800}
+.opt{font-size:clamp(21px,2.6vw,24px)}
+.scene-zh{font-size:clamp(32px,3.8vw,40px)}
+.scenecard .opt{font-size:clamp(21px,2.6vw,25px)}
+.ecard .eq{font-size:clamp(34px,4.2vw,44px);font-weight:800;line-height:1.45}
+.estarter{font-size:clamp(24px,3vw,30px)}
+.echip{font-size:clamp(19px,2.2vw,22px)}
+.answer-input{font-size:clamp(24px,3.2vw,30px)}
+.sline .stext,.shadow-line .stext{font-size:clamp(26px,3.2vw,32px)}
+.blank{font-size:23px;min-height:48px}
+.bopts .bopt{font-size:19px}
+.dcard .dzh{font-size:clamp(30px,3.6vw,38px)}
+.dcard .pattern-zh{font-size:clamp(26px,3.2vw,32px)}
+.read-qa .qa-q{font-size:clamp(27px,3.4vw,33px)}
+.read-qa .qa-a{font-size:clamp(22px,2.8vw,27px)}
+.game-instr{font-size:clamp(28px,3.6vw,34px)}
+.mwords .mword{font-size:23px}
+.instr{font-size:clamp(23px,2.9vw,27px)}
+@media(max-width:560px){
+  .guess-card .vote .vword{font-size:23px}
+  .estarter{font-size:23px}
+  .echip{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -1250,8 +1305,8 @@ body{background-color:#F8ECD2;background-image:
       </div>
       <div class="game-layout" id="gamePlay">
         <div class="game-side">
-          <p class="game-instr">Listen.<br>Choose the picture.</p>
-          <button class="playbtn tri listen-big" id="gameListen" aria-label="Listen">▶</button>
+          <div class="listen-row"><p class="game-instr">Listen.<br>Choose the picture.</p>
+          <button class="playbtn tri listen-big" id="gameListen" aria-label="Listen">▶</button></div>
           <div class="gfeedback" id="gameFeedback" aria-live="polite"></div>
         </div>
         <div class="gopts" id="gameOpts"></div>
@@ -1400,17 +1455,17 @@ body{background-color:#F8ECD2;background-image:
       <div class="moral-row" style="margin-bottom:0"><img src="assets/sent/life-help.jpg" alt="A classmate helping to carry a stack of books"><div class="moral-main"><p class="moral-en">We should be <u class="g">humble</u> <span class="gloss tc">（謙虛）</span> and <u class="g">grateful</u> <span class="gloss tc">（感恩）</span>. <u class="g">Share</u> <span class="gloss tc">（分享）</span> with others. Say thank you.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-4.mp3" aria-label="Listen">▶</button></div>
     </div>
     <div class="life-grid">
-      <div class="life-card"><img src="assets/parte/share-toys.jpg" alt="Children happily sharing toy blocks and a toy car"><p class="life-sent">Share your toys.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-1.mp3" aria-label="Listen">▶</button></div>
-      <div class="life-card"><img src="assets/parte/show-off.jpg" alt="A boy showing off a gold trophy while classmates look sad"><p class="life-sent">Do not <u class="g">show off</u> <span class="gloss tc">（炫耀）</span>.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-2.mp3" aria-label="Listen">▶</button></div>
-      <div class="life-card"><img src="assets/parte/thank-you.jpg" alt="A girl thanking a classmate who helped her with her books"><p class="life-sent">Say thank you.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-3.mp3" aria-label="Listen">▶</button></div>
+      <div class="life-card"><img src="assets/parte/share-toys.jpg" alt="Children happily sharing toy blocks and a toy car"><div class="life-sent-row"><p class="life-sent">Share your toys.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-1.mp3" aria-label="Listen">▶</button></div></div>
+      <div class="life-card"><img src="assets/parte/show-off.jpg" alt="A boy showing off a gold trophy while classmates look sad"><div class="life-sent-row"><p class="life-sent">Do not <u class="g">show off</u> <span class="gloss tc">（炫耀）</span>.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-2.mp3" aria-label="Listen">▶</button></div></div>
+      <div class="life-card"><img src="assets/parte/thank-you.jpg" alt="A girl thanking a classmate who helped her with her books"><div class="life-sent-row"><p class="life-sent">Say thank you.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-3.mp3" aria-label="Listen">▶</button></div></div>
     </div>
     <div class="card ecard" style="margin-top:0">
       <div class="etop">
         <img class="eimg" src="assets/speak/e2.jpg" alt="Wukong pointing proudly at the Heaven palace">
         <div class="emain">
           <span class="qnum">Moral Lesson</span>
-          <p class="eq">Wukong was too proud and greedy.<br>What do you think?</p>
-          <button class="playbtn tri" data-audio="assets/audio/parte-q-think.mp3" aria-label="Listen">▶</button>
+          <div class="qrow"><p class="eq">Wukong was too proud and greedy.<br>What do you think?</p>
+          <button class="playbtn tri" data-audio="assets/audio/parte-q-think.mp3" aria-label="Listen">▶</button></div>
           <div class="starter-row" id="eStarters">
             <button class="chip estarter" type="button" data-s="I think we should be ">I think we should be ...</button>
             <button class="chip estarter" type="button" data-s="Proud and greedy people may ">Proud and greedy people may ...</button>
@@ -2124,7 +2179,7 @@ document.getElementById('sceneBox').innerHTML = SCENES.map(function(s,i){
     + '<div><span class="qnum">'+(i+1)+'</span><p class="scene-zh">'+s.q+'</p></div></div>'
     + '<div class="opts">'
     + s.opts.map(function(o,oi){ return '<button class="opt" data-o="'+oi+'"><span class="letter">'+'ABC'[oi]+'</span><span>'+o+'</span></button>'; }).join('')
-    + '</div><div class="scene-listen" hidden><button class="playbtn tri" data-audio="'+s.audio+'" aria-label="Listen">▶</button></div></div>';
+    + '</div><div class="scene-listen" hidden><p class="scene-ans">'+plainText(s.opts[s.a])+'</p><button class="playbtn tri" data-audio="'+s.audio+'" aria-label="Listen">▶</button></div></div>';
 }).join('');
 document.querySelectorAll('.scenecard').forEach(function(card){
   var s = SCENES[+card.getAttribute('data-s')], tries = 0, done = false;
