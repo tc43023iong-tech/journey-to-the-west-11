@@ -964,6 +964,31 @@ nav.tabs button .ico-play{height:36px}
 .vzh{margin-bottom:2px}
 .vex{margin-top:14px}
 
+/* Vocabulary: four cards a row on desktop, two on phones; cards smaller, type stays big.
+   The example-sentence button is the same small round button as the word's, beside the sentence. */
+.vocab-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+.vocab-grid>*{min-width:0}
+.vcard{padding:24px 22px 18px}
+.vbody{padding:14px 0 2px}
+.vword-row{gap:10px}
+.vword2{font-size:clamp(20px,5.4vw,34px)}
+.vipa{font-size:23px;margin:6px 0 2px}
+.vzh{font-size:21px;margin:2px 0 4px}
+.vex-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.vex{flex:1;min-width:0;margin:0;min-height:0;font-size:20px;line-height:1.55}
+@media(max-width:1020px){.vocab-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .vocab-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .vcard{padding:18px 16px 14px}
+  .vbody{padding-top:10px}
+  .vword-row{gap:6px}
+  .vcard .playbtn.tri.vplay{width:36px;height:36px;min-width:36px;min-height:36px;font-size:16px}
+  .vipa{font-size:17px;margin:4px 0 1px}
+  .vzh{font-size:16px}
+  .vex-row{gap:7px;margin-top:9px}
+  .vex{font-size:16px;line-height:1.5}
+}
+
 /* Part E: sentence starters are deep-green banners; idea words are small orange-gold chips */
 .starter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
 .estarter{width:100%;min-width:0;overflow-wrap:break-word;text-align:left;color:#F9F0D6;
@@ -1553,8 +1578,8 @@ document.getElementById('vocabGrid').innerHTML = VOCAB.map(function(v){
   return '<div class="vcard"><div class="art"><img src="'+v.img+'" alt="'+v.alt+'"></div><div class="vbody">'
     + '<div class="vword-row"><span class="vword2">'+v.syl.map(function(part){ return '<span class="syl">'+part+'</span>'; }).join('')+'</span><button class="playbtn tri vplay" data-audio="'+v.word+'" aria-label="Listen: '+v.w+'">▶</button></div>'
     + '<div class="vipa">'+v.ipa+'</div><div class="vzh tc">'+v.zh+'</div>'
-    + '<p class="vex">‘'+v.ex+'’</p>'
-    + '<button class="playbtn tri" data-audio="'+v.exAudio+'" aria-label="Listen">▶</button>'
+    + '<div class="vex-row"><p class="vex">‘'+v.ex+'’</p>'
+    + '<button class="playbtn tri vplay" data-audio="'+v.exAudio+'" aria-label="Listen">▶</button></div>'
     + '</div></div>';
 }).join('');
 
