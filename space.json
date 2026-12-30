@@ -1,0 +1,8 @@
+{
+  "description": "An interactive English lesson program for Primary 5 pupils on Journey to the West episode 11, Trouble in Heaven, with vocabulary, story reading aloud, a short quiz and shadowing.",
+  "entry": "index.html",
+  "name": "Journey to the West 11: Trouble in Heaven",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "journey-to-the-west-11-trouble-in-heaven"
+}

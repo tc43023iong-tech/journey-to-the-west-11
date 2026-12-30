@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Journey to the West 11: Trouble in Heaven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Noto+Sans:wght@500;600&family=Cormorant+Garamond:wght@600;700&family=IM+Fell+English&family=Baloo+2:wght@700;800&family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F0E4C4; --cream2:#F8EFD4; --paper:#FCF6E3;
+  --green:#3E7D6B; --green-soft:#DDEBDD; --green-deep:#25624F;
+  --gold:#B9904F; --gold-dark:#8F6A2E; --gold-light:#D9BC7E; --gold-brown:#8F6524;
+  --ink:#3A2A18; --ink-soft:#7A6448; --card:#FCF6E3;
+  --orange:#D98A2B; --orange-deep:#96691F; --pink:#FFD9E8; --pink-deep:#C93A5E;
+  --sky:#D9EAF2; --sky-deep:#2F6184; --yellow-star:#E3A008;
+  --wrong:#D64545; --right:#2E8B47; --purple:#7C5CBF; --teal:#0F766E;
+  --core:#8E2F22;
+  --shadow:0 3px 0 rgba(122,90,40,.14),0 12px 26px rgba(122,90,40,.13);
+  --shadow-sm:0 2px 0 rgba(122,90,40,.11),0 6px 15px rgba(122,90,40,.09);
+  --font:"Lexend","Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:clip;color:var(--ink);font-size:21px;line-height:1.65;background:var(--cream);
+  font-family:var(--font);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:48px;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+button:active{transform:translateY(2px)}
+h1,h2,h3{font-family:inherit;font-weight:800}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px 52px}
+/* top (scrolls away, never frozen) */
+.topbar{padding:16px 0 4px}
+.top-title{font-weight:700;letter-spacing:-.01em;font-size:28px;line-height:1.3;display:inline-block}
+.top-title small{display:block;font-size:17px;color:var(--ink-soft);font-weight:600;letter-spacing:.14em}
+nav.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 18px}
+nav.tabs button{color:var(--ink-soft);font-weight:600;font-size:20px;background:#fff;border:none;border-radius:999px;padding:11px 20px;box-shadow:var(--shadow-sm)}
+nav.tabs button:hover{background:var(--cream2);transform:translateY(-1px)}
+nav.tabs button.active{background:var(--green);color:#fff;font-weight:700}
+section.view{display:none}
+section.view.on{display:block;animation:viewin .3s ease}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* section header — grass-green hill band, same on every tab */
+.sec-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-bottom:18px;background:var(--green);border-radius:28px;padding:20px 24px 26px;box-shadow:var(--shadow-sm)}
+.sec-head::before{content:"";position:absolute;left:-6%;right:-6%;bottom:-24px;height:38px;background:rgba(255,255,255,.22);border-radius:50% 50% 0 0/100% 100% 0 0}
+.sec-badge{position:relative;z-index:1;background:#fff;color:var(--green-deep);font-weight:700;border-radius:999px;padding:8px 18px;font-size:20px;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.sec-head h2{font-weight:800;letter-spacing:-.01em;position:relative;z-index:1;font-size:clamp(31px,4.8vw,40px);margin:0;color:#fff;line-height:1.25;text-shadow:0 1px 0 rgba(59,54,44,.15)}
+.sec-head h2 .tc{font-size:.72em;font-weight:700}
+/* notebook cards — same card style on every tab */
+.card{position:relative;background:var(--card);border-radius:28px;padding:26px 26px 26px 48px;box-shadow:var(--shadow);margin-bottom:20px}
+.card::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:10px;background-image:radial-gradient(circle at 5px 5px,var(--green) 4px,transparent 4.6px);background-size:10px 27px;background-repeat:repeat-y;opacity:.85;pointer-events:none}
+/* one button style everywhere */
+.playbtn{border:2px solid var(--ink);background:var(--orange);color:#fff;border-radius:999px;font-weight:700;padding:10px 24px;box-shadow:var(--shadow-sm);font-size:20px;flex:none}
+.playbtn:hover{transform:translateY(-1px)}
+.playbtn.small{padding:8px 20px;font-size:19px;min-height:48px}
+.playbtn.tri{width:64px;height:64px;min-width:64px;min-height:64px;padding:0 0 0 5px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;line-height:1}
+.playbtn.tri.listen-big{width:72px;height:72px;min-width:72px;min-height:72px;font-size:30px}
+.gloss{font-size:max(17px,.74em);color:#8A6414;font-weight:600}
+u.g{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+/* hero / warm-up */
+.hero{display:flex;align-items:center;gap:22px;padding:26px 26px 40px;position:relative;background:var(--cream2);border-radius:32px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+.hero::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-38px;height:70px;background:var(--green);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero-txt{flex:1;min-width:0;position:relative;z-index:1}
+.kicker{display:inline-block;background:var(--green-soft);color:var(--green-deep);font-family:"Lexend","Huninn",sans-serif;font-weight:700;letter-spacing:.16em;font-size:16px;padding:7px 16px;border-radius:999px}
+.hero h1{font-weight:800;letter-spacing:-.015em;font-size:clamp(38px,5.2vw,52px);margin:14px 0 6px;line-height:1.2}
+.hero h1 .zh{display:block;font-size:.6em;color:var(--orange-deep);margin-top:4px}
+.hero-art{flex:none;width:min(420px,44%);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;padding:6px;position:relative;z-index:1}
+.hero-art img{border-radius:18px;width:100%;height:auto}
+.bigline{font-size:clamp(23px,3.4vw,29px);font-weight:600;line-height:1.6;margin:10px 0}
+.rowflex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.vote{border:3px solid transparent;background:var(--cream2);border-radius:24px;padding:12px;box-shadow:var(--shadow-sm);text-align:center}
+.vote img{border-radius:16px;width:100%;height:auto}
+.vote .vword{display:block;font-weight:700;font-size:31px;line-height:1.3;margin-top:10px;color:var(--ink)}
+.vote:hover{transform:translateY(-3px)}
+.vote.sel{border-color:var(--orange);background:#FFF3D6;transform:scale(1.02)}
+.vote .tick{display:none;background:var(--green-soft);color:var(--green-deep);font-weight:700;border-radius:999px;padding:4px 16px;font-size:18px;margin-top:6px}
+.vote.sel .tick{display:inline-block}
+.predict{min-height:48px;text-align:center;font-size:clamp(22px,3.2vw,28px);font-weight:700;color:var(--orange-deep);margin:16px 0 2px;line-height:1.5}
+.qa-btns{display:flex;gap:11px;flex-wrap:wrap}
+/* question / sentence illustrations */
+.qtop{display:flex;gap:20px;align-items:flex-start}
+.qtop .qmain{flex:1;min-width:0}
+.qimg{width:300px;flex:none;border-radius:18px;box-shadow:var(--shadow-sm)}
+.dtop{display:flex;gap:20px;align-items:flex-start;margin-top:16px}
+.dtop .dmain{flex:1;min-width:0}
+.dimg{width:280px;flex:none;border-radius:18px;box-shadow:var(--shadow-sm)}
+.scard img{width:100%;border-radius:18px;margin-bottom:14px}
+.scard .spattern{display:inline-block;background:var(--sky);color:var(--sky-deep);font-weight:700;border-radius:999px;padding:7px 19px;font-size:20px;line-height:1.45}
+.scard .simit{font-size:22px;font-weight:600;color:var(--ink-soft);line-height:1.55;margin:0 0 16px}
+.ecard .etop{display:flex;gap:20px;align-items:flex-start}
+.ecard .emain{flex:1;min-width:0}
+.eimg{width:300px;flex:none;border-radius:18px;box-shadow:var(--shadow-sm)}
+/* vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:20px}
+.vcard{position:relative;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);padding:12px 12px 8px 32px;transition:transform .18s ease}
+.vcard::before{content:"";position:absolute;left:11px;top:16px;bottom:16px;width:10px;background-image:radial-gradient(circle at 5px 5px,var(--green) 4px,transparent 4.6px);background-size:10px 27px;background-repeat:repeat-y;opacity:.85}
+.vcard:hover{transform:translateY(-4px)}
+.vcard .art{border-radius:18px;overflow:hidden}
+.vcard .art img{width:100%;height:auto}
+.vbody{padding:14px 6px 18px;text-align:center}
+.vword2{font-size:44px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.vipa{font-family:"Noto Sans","Lexend",sans-serif;font-size:24px;font-weight:600;color:var(--sky-deep);margin:4px 0;line-height:1.4}
+.vzh{font-size:22px;font-weight:600;color:var(--orange-deep);margin:4px 0 12px;line-height:1.45}
+.vex{font-size:21px;font-weight:500;color:var(--ink);line-height:1.6;margin:14px 0 10px;min-height:56px}
+/* vocab game */
+.game-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.round-btns{display:flex;gap:10px;flex-wrap:wrap}
+.roundbtn,.mgroupbtn{border:3px solid var(--green);background:#fff;color:var(--green-deep);border-radius:999px;font-weight:700;font-size:21px;padding:9px 24px;box-shadow:var(--shadow-sm)}
+.roundbtn.active,.mgroupbtn.active{background:var(--green);color:#fff}
+.game-meta{margin-left:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.gdots{display:flex;gap:8px}
+.gdot{width:18px;height:18px;border-radius:50%;background:var(--green-soft);box-shadow:inset 0 0 0 3px var(--green)}
+.gdot.now{background:#fff;box-shadow:inset 0 0 0 4px var(--orange);transform:scale(1.25)}
+.gdot.done{background:var(--green)}
+.gdot.missed{background:var(--pink);box-shadow:inset 0 0 0 3px var(--pink-deep)}
+.gscore{font-size:26px;font-weight:800;color:var(--orange-deep);line-height:1.3}
+.game-layout{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.game-side{text-align:center;padding-top:6px}
+.game-instr{font-size:clamp(25px,3.2vw,30px);font-weight:700;line-height:1.5;margin:0 0 18px}
+.listen-big{font-size:26px;padding:15px 38px}
+.gfeedback{min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:14px}
+.gfeedback .gword{font-size:52px;font-weight:800;line-height:1.2;color:var(--core)}
+.gfeedback .gipa{font-family:"Noto Sans","Lexend",sans-serif;font-size:26px;font-weight:600;color:var(--sky-deep);line-height:1.4}
+.gfeedback .gzh{font-size:26px;font-weight:600;color:var(--orange-deep);line-height:1.45}
+.gfeedback .gtry{font-size:30px;font-weight:700;color:var(--orange-deep)}
+.gnext{margin-top:12px;background:#fff;color:var(--green-deep);border-color:var(--green)}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gopt{position:relative;border:4px solid transparent;background:var(--cream2);border-radius:24px;padding:8px 8px 12px;box-shadow:var(--shadow-sm)}
+.gopt img{border-radius:17px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gopt .gletter{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:10px auto 0;background:#fff;border-radius:50%;font-size:28px;line-height:1;color:var(--orange-deep);font-weight:800;box-shadow:var(--shadow-sm)}
+.gopt.right .gletter{background:var(--right);color:#fff}
+.gopt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--orange)}
+.gopt.right{border-color:var(--right);background:var(--green-soft)}
+.gopt.dim{opacity:.35}
+.gopt.gone{opacity:.22;filter:grayscale(.7);pointer-events:none}
+.gopt.bounce{animation:gbounce .8s ease}
+@keyframes gbounce{0%{transform:scale(1)}30%{transform:scale(1.07) translateY(-10px)}55%{transform:scale(.98)}75%{transform:scale(1.04) translateY(-5px)}100%{transform:scale(1)}}
+.gstar{position:absolute;left:50%;top:42%;font-size:34px;color:var(--yellow-star);text-shadow:0 2px 0 rgba(59,54,44,.25);pointer-events:none;z-index:2;animation:gstarfly .95s ease-out forwards}
+@keyframes gstarfly{0%{transform:translate(-50%,-50%) scale(.4) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(140deg);opacity:0}}
+.game-done{text-align:center;padding:8px 0 4px}
+.done-stars{font-size:clamp(52px,9vw,76px);line-height:1.25;letter-spacing:.08em;color:var(--yellow-star);text-shadow:0 3px 0 rgba(59,54,44,.15)}
+.done-stars .off{color:#E7DFC8;text-shadow:none}
+.done-score{font-size:clamp(30px,4.4vw,40px);font-weight:800;margin:6px 0 20px}
+.done-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.review-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.review-card{border:3px solid transparent;background:var(--cream2);border-radius:20px;padding:8px 8px 12px;box-shadow:var(--shadow-sm);text-align:center}
+.review-card img{border-radius:14px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.review-card .rword{display:block;font-size:25px;font-weight:700;line-height:1.35;margin-top:9px;color:var(--ink)}
+.review-card .rzh{display:block;font-size:20px;font-weight:600;color:var(--orange-deep);line-height:1.4}
+.review-card.missed{border-color:var(--pink-deep);background:#FFF0F6}
+@media(max-width:860px){
+  .game-layout{grid-template-columns:1fr}
+  .gfeedback{min-height:0;margin-top:4px}
+  .game-side{padding-top:0}
+  .review-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+}
+@media(max-width:560px){
+  .gopts{gap:11px}
+  .game-meta{margin-left:0}
+  .gfeedback .gword{font-size:44px}
+}
+/* match game */
+.match-title{font-size:clamp(28px,4vw,36px);font-weight:800;margin:0;line-height:1.35}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.mcard{position:relative;border:4px solid transparent;background:var(--cream2);border-radius:24px;padding:8px 8px 10px;box-shadow:var(--shadow-sm);text-align:center}
+.mcard:hover:not(:disabled){transform:translateY(-3px);border-color:var(--orange)}
+.mcard.sel{border-color:var(--orange);background:#FFF3D6}
+.mcard.right{border-color:var(--right);background:var(--green-soft)}
+.mart{display:block;position:relative}
+.mart img{border-radius:17px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mslot{position:absolute;left:10px;right:10px;bottom:10px;min-height:50px;display:flex;align-items:center;justify-content:center;border:3px dashed var(--orange);border-radius:14px;background:rgba(255,253,244,.94);font-size:26px;font-weight:800;color:var(--ink);line-height:1.3;padding:4px 8px}
+.mcard.right .mslot{border:3px solid var(--right);background:var(--green-soft);color:var(--green-deep)}
+.mzh{display:block;font-size:22px;font-weight:700;color:var(--ink-soft);line-height:1.45;padding-top:10px}
+.mwords{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px;min-height:58px}
+.mword.sel{background:var(--orange);color:#fff;transform:scale(1.07)}
+.match-done{text-align:center;margin-top:20px}
+@media(max-width:560px){.mgrid{grid-template-columns:1fr 1fr;gap:11px}.mslot{font-size:22px;min-height:46px}}
+/* story */
+.story-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:999px;box-shadow:var(--shadow-sm);padding:12px 22px;margin-bottom:20px;font-size:24px;font-weight:700;line-height:1.4}
+.switch{margin-left:auto;width:84px;height:48px;min-height:48px;border-radius:999px;border:3px solid var(--green);background:#fff;padding:3px;display:flex;align-items:center;flex:none}
+.switch .knob{width:36px;height:36px;border-radius:50%;background:var(--green-soft);box-shadow:inset 0 0 0 3px var(--green);transition:transform .2s ease}
+.switch[aria-checked="true"]{background:var(--green)}
+.switch[aria-checked="true"] .knob{transform:translateX(36px);background:#fff;box-shadow:none}
+.para{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--cream2);box-shadow:var(--shadow-sm);margin-bottom:12px}
+.para-main{flex:1;min-width:0}
+.para-en{font-size:clamp(24px,3.2vw,29px);font-weight:500;line-height:1.65;margin:0}
+.para-zh{display:none;font-size:clamp(21px,2.8vw,25px);font-weight:500;line-height:1.7;color:#5B5342;margin:10px 0 0;padding-top:10px;border-top:2px dashed rgba(59,54,44,.16)}
+#storyBody.show-zh .para-zh{display:block}
+.corew{color:var(--core);font-weight:700}
+.story-fig{margin:6px 0 18px;background:#fff;border-radius:22px;padding:8px;box-shadow:var(--shadow-sm)}
+.story-fig img{border-radius:15px;width:100%;height:auto}
+.story-fig figcaption{text-align:center;padding:10px 6px 6px;line-height:1.5}
+.story-fig .cap-en{display:block;font-size:23px;font-weight:700}
+.story-fig .cap-zh{display:block;font-size:21px;font-weight:600;color:var(--orange-deep)}
+.story-sep{text-align:center;font-size:28px;font-weight:700;letter-spacing:.45em;color:var(--ink-soft);margin:22px 0;line-height:1.4}
+@media(max-width:560px){
+  .story-tools{font-size:20px;padding:10px 16px;gap:10px;flex-wrap:nowrap}
+  .switch{width:72px}
+  .switch[aria-checked="true"] .knob{transform:translateX(24px)}
+  .para{padding:14px 13px;gap:11px}
+}
+/* listening (Part C) */
+.line-img{width:210px;flex:none;border-radius:14px;box-shadow:var(--shadow-sm);align-self:center}
+.sline{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border-radius:18px;background:var(--cream2);box-shadow:var(--shadow-sm);margin-bottom:11px;border:3px solid transparent;text-align:left;width:100%;color:var(--ink);cursor:pointer}
+.sline:hover{background:#FFF3D6}
+.sline .stext{flex:1;font-size:clamp(22px,2.8vw,26px);font-weight:500;line-height:1.6}
+.sline .spk{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;border:2px solid var(--ink);padding:0}
+.sline.playing{border-color:var(--green)}
+.cbank{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:14px 16px;background:var(--cream2);border-radius:18px;box-shadow:var(--shadow-sm)}
+.cbank-label{font-weight:800;font-size:22px;color:var(--green-deep);margin-right:2px}
+.cbank .wb-chip{font-size:25px;padding:9px 24px;cursor:default}
+.cbank .wb-chip:hover{transform:none;background:linear-gradient(180deg,#FCF6E3,#F3E7C6)}
+.cbank .wb-chip.used{opacity:.45;color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--core)}
+@media(max-width:560px){.cbank{gap:8px;padding:12px}.cbank-label{font-size:20px}.cbank .wb-chip{font-size:22px;padding:8px 18px}}
+/* quiz (Part B) */
+.qcard h3{font-weight:700;margin:10px 0 16px;font-size:clamp(24px,3.4vw,30px);line-height:1.55}
+.qcard .gloss{font-size:max(16px,.72em);color:#64788C;font-weight:600;white-space:nowrap}
+.qnum{display:inline-flex;background:var(--green);color:#fff;font-weight:700;border-radius:999px;padding:6px 18px;font-size:20px;line-height:1.4}
+.opts{display:grid;gap:11px}
+.opt{border:none;background:var(--cream2);border-radius:18px;text-align:left;font-size:clamp(21px,2.7vw,24px);font-weight:600;padding:16px 18px;display:flex;gap:13px;align-items:center;width:100%;box-shadow:var(--shadow-sm);line-height:1.6;color:var(--ink)}
+.opt:hover:not(:disabled){background:#FFF3D6;transform:translateY(-1px)}
+.opt .letter{background:#fff;border-radius:50%;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:22px;color:var(--orange-deep);font-weight:700}
+.opt.right{background:var(--green-soft);box-shadow:inset 0 0 0 3px var(--right),var(--shadow-sm)}
+.opt.wrong{background:#FFE1E1;box-shadow:inset 0 0 0 3px var(--wrong),var(--shadow-sm);opacity:.75}
+.opt:disabled{cursor:default}
+.bopts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{border:none;background:#fff;border-radius:999px;font-weight:700;font-size:27px;padding:11px 27px;box-shadow:var(--shadow-sm);color:var(--ink);line-height:1.35}
+.chip:hover{transform:translateY(-1px)}
+.chip.wrong{background:#FFE1E1;box-shadow:inset 0 0 0 3px var(--wrong),var(--shadow-sm)}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:150px;min-height:54px;border:3px dashed var(--orange);border-radius:14px;background:#fff;font-weight:700;font-size:26px;color:var(--ink);padding:4px 16px;vertical-align:middle;margin:2px 4px;line-height:1.35}
+.blank.right{border:3px solid var(--right);background:var(--green-soft)}
+.blank.wrong{border:3px solid var(--wrong);background:#FFE1E1}
+.blank .bnum{font-size:18px;color:var(--orange-deep);margin-right:7px;font-weight:700}
+.shake{animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+/* shared instruction line */
+.instr{font-size:clamp(21px,2.7vw,24px);font-weight:600;line-height:1.65;margin:0 0 18px}
+/* sentences (Part D) */
+.dcard{margin-bottom:20px}
+.dhead{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.dcard .pattern{display:inline-block;background:var(--sky);color:var(--sky-deep);font-weight:600;border-radius:999px;padding:7px 19px;font-size:20px;line-height:1.45}
+.dcard .pattern-zh{font-size:clamp(22px,3vw,26px);font-weight:700;line-height:1.5;color:var(--orange-deep)}
+.dcard .dzh{font-size:clamp(23px,3.2vw,28px);font-weight:600;line-height:1.6;margin:16px 0}
+.dex{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sky);border-radius:18px;padding:15px 18px;margin-top:16px}
+.dex p{flex:1;min-width:220px;font-size:clamp(23px,3.2vw,28px);font-weight:600;line-height:1.6;margin:0}
+.dex .core{color:var(--core);font-weight:700}
+.dtag{display:inline-block;background:#FFE8C7;color:var(--orange-deep);font-weight:700;border-radius:999px;padding:5px 17px;font-size:19px;line-height:1.5;margin-bottom:10px}
+.dtag.green{background:var(--green-soft);color:var(--green-deep)}
+.dtag.blue{background:var(--sky);color:var(--sky-deep)}
+.dexample{font-size:clamp(26px,3.6vw,33px);font-weight:700;line-height:1.55;margin:0}
+.dexample .core,.dexplain .core{color:var(--core);font-weight:700}
+.dexplain{font-size:clamp(24px,3.4vw,30px);font-weight:600;line-height:1.65;margin:0}
+.dtry{margin-top:20px}
+/* speak (Part E) */
+.ecard{margin-top:22px}
+.ecard .eq{font-size:clamp(23px,3.2vw,28px);font-weight:500;line-height:1.65;margin:12px 0 16px}
+.ecard .starter{font-size:clamp(23px,3.2vw,28px);font-weight:700;color:var(--orange-deep);line-height:1.6;margin:0}
+.patterns{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+.patterns span{background:#fff;border-radius:999px;padding:11px 20px;font-weight:600;font-size:21px;line-height:1.5;box-shadow:var(--shadow-sm)}
+.speak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.scard{position:relative;background:var(--card);border-radius:28px;padding:28px 24px 24px 46px;box-shadow:var(--shadow);text-align:center}
+.scard::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:10px;background-image:radial-gradient(circle at 5px 5px,var(--green) 4px,transparent 4.6px);background-size:10px 27px;background-repeat:repeat-y;opacity:.85}
+.scard .sent{font-size:clamp(26px,3.6vw,33px);font-weight:700;line-height:1.55;margin:6px 0 16px;min-height:96px;display:flex;align-items:center;justify-content:center}
+.scard .szh{font-size:21px;color:var(--orange-deep);font-weight:600;line-height:1.55;margin:-8px 0 16px}
+.nextbanner{margin-top:22px;background:var(--green);color:#fff;border-radius:28px;padding:24px 28px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.nextbanner .nt{font-weight:700;font-size:clamp(26px,4vw,35px);line-height:1.45;flex:1}
+.nextbanner .playbtn{background:#fff;color:var(--green-deep)}
+
+/* Part E moral lesson */
+.moral-row{display:flex;gap:20px;align-items:center;background:var(--cream2);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.moral-row img{width:290px;flex:none;border-radius:16px;box-shadow:var(--shadow-sm)}
+.moral-main{flex:1;min-width:0}
+.moral-en{font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.55;margin:0}
+.life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin:22px 0}
+.life-card{position:relative;background:var(--card);border-radius:28px;padding:22px 22px 24px 44px;box-shadow:var(--shadow);text-align:center}
+.life-card::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:10px;background-image:radial-gradient(circle at 5px 5px,var(--green) 4px,transparent 4.6px);background-size:10px 27px;background-repeat:repeat-y;opacity:.85}
+.life-card img{width:100%;border-radius:18px;margin-bottom:16px}
+.life-card .life-sent{font-size:clamp(27px,3.6vw,34px);font-weight:700;line-height:1.45;margin:0 0 14px}
+.try-input{width:100%}
+.answer-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.answer-input{flex:1 1 340px;min-width:0;min-height:76px;font-family:inherit;font-size:clamp(27px,3.8vw,34px);font-weight:700;line-height:1.4;color:var(--ink);background:var(--cream2);border:3px solid var(--orange);border-radius:18px;padding:14px 20px;box-shadow:var(--shadow-sm);outline:none}
+.answer-input:focus{border-color:var(--green-deep);background:#fff}
+.answer-dot{font-size:clamp(27px,3.8vw,34px);font-weight:700;color:var(--orange-deep)}
+.full-sent{margin:18px 0 0;background:var(--green-soft);border-radius:18px;padding:16px 20px;font-size:clamp(24px,3.4vw,30px);font-weight:700;line-height:1.55;color:var(--ink)}
+.answer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px}
+.model-answer{display:flex;align-items:center;gap:16px;margin-top:18px;background:var(--cream2);border-radius:18px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+.model-answer p{flex:1;min-width:0;margin:0;font-size:clamp(24px,3.4vw,30px);font-weight:700;line-height:1.55}
+.model-answer strong{color:var(--core)}
+.starter-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.estarter{text-align:left}
+.estarter .gloss,.echip .gloss{font-size:19px}
+.estarter.sel{background:var(--green-soft);box-shadow:inset 0 0 0 3px var(--right),var(--shadow-sm)}
+.word-bank{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 6px}
+.e-input{resize:vertical}
+.sample-list{flex:1;min-width:0}
+.sample-list p{margin:0 0 10px}
+.sample-list p:last-child{margin-bottom:0}
+[hidden]{display:none!important}
+.kind-title{font-size:clamp(32px,4.6vw,42px);font-weight:800;line-height:1.35;margin:30px 0 20px;color:var(--green-deep)}
+.kind-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kind-final{margin-top:22px;background:var(--green);border-radius:28px;padding:26px 28px;box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.kind-final p{flex:1;min-width:240px;margin:0;color:#fff;font-size:clamp(30px,4.4vw,40px);font-weight:800;line-height:1.45}
+@media(max-width:700px){.kind-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.moral-row{flex-direction:column;align-items:stretch}.moral-row img{width:100%}.moral-row .playbtn{align-self:flex-end}}
+@media(max-width:560px){.life-card{padding:20px 17px 22px 40px}.answer-input{flex-basis:100%;min-height:72px}.answer-dot{display:none}}
+@media(max-width:860px){
+  .hero{flex-direction:column;align-items:stretch}
+  .hero-art{width:100%}
+}
+@media(max-width:860px){
+  .qtop,.dtop,.ecard .etop{flex-direction:column}
+  .qimg,.dimg,.eimg{width:100%}
+}
+@media(max-width:640px){.sline{flex-wrap:wrap}.line-img{width:190px;margin-left:60px}}
+@media(max-width:560px){
+  .vote-grid{grid-template-columns:1fr}
+  .card{padding:22px 17px 22px 40px}
+  .scard{padding:24px 18px 22px 40px}
+  .blank{min-width:128px}
+  nav.tabs button{font-size:19px;padding:10px 16px}
+  .sec-head{padding:18px 18px 24px;flex-wrap:wrap}
+}
+
+/* ===== 孫悟空天庭風：宣紙米黃・金色卷雲雙線框・翠綠牌匾（照參考圖） ===== */
+body{background-color:#F0E4C4;background-image:
+  radial-gradient(ellipse 900px 480px at 50% -120px,rgba(255,250,232,.95),rgba(255,250,232,0) 70%),
+  radial-gradient(rgba(160,125,70,.10) 1px,transparent 1.4px),
+  linear-gradient(180deg,#F3E9CC 0,#EFE2BE 55%,#EBDCB2 100%);
+  background-size:auto,22px 22px,auto}
+/* title, calligraphic serif with gold feather-cloud */
+.topbar{padding-top:20px}
+.top-title{font-family:"IM Fell English","Cormorant Garamond",serif;font-weight:400;color:#4A3517;
+  font-size:clamp(32px,4.6vw,44px);line-height:1.12;position:relative;padding-right:92px}
+.top-title::after{content:"";position:absolute;right:0;top:-14px;width:82px;height:78px;
+  background:url("assets/orn/feathers.png") center/contain no-repeat}
+.top-title small{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:.32em;color:#7A6448;margin-top:5px}
+/* plaque tabs */
+nav.tabs{gap:11px;margin:20px 0 22px}
+nav.tabs button,.roundbtn,.mgroupbtn,.chip,.patterns span,.sec-badge,.kicker,.dtag,.dcard .pattern,.scard .spattern{
+  position:relative;border-radius:9px;border:2px solid var(--gold);
+  outline:1.5px solid var(--gold-light);outline-offset:-5.5px;
+  background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--ink);box-shadow:var(--shadow-sm)}
+nav.tabs button{font-weight:600;font-size:20px;padding:11px 24px}
+nav.tabs button::before,nav.tabs button::after,.playbtn:not(.tri)::before,.playbtn:not(.tri)::after{
+  content:"";position:absolute;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);
+  background:var(--gold);box-shadow:inset 0 0 0 1.5px #FCF6E3}
+nav.tabs button::before,.playbtn:not(.tri)::before{left:7px}
+nav.tabs button::after,.playbtn:not(.tri)::after{right:7px}
+nav.tabs button:hover{background:linear-gradient(180deg,#FFF9EA,#F6EBCB);transform:translateY(-1px)}
+nav.tabs button.active,.roundbtn.active,.mgroupbtn.active{color:#F7EDCF;border-color:var(--gold-dark);
+  outline-color:rgba(217,188,126,.95);
+  background:linear-gradient(180deg,#4C8A74 0,#2E6B5C 55%,#25624F 100%);
+  box-shadow:inset 0 1px 0 rgba(255,246,222,.45),0 5px 13px rgba(37,98,79,.32)}
+nav.tabs button.active::before,nav.tabs button.active::after{background:var(--gold-light);box-shadow:none}
+.roundbtn,.mgroupbtn{font-weight:700;color:var(--green-deep);padding:9px 24px}
+.chip{font-weight:700;padding:11px 26px}
+.chip:hover{background:#FFF3D6}
+.mword.sel{background:linear-gradient(180deg,#4C8A74,#25624F);color:#F7EDCF;outline-color:var(--gold-light)}
+/* gold double-line scroll-cloud frame on every card */
+.card,.vcard,.scard,.life-card,.hero,.dex{position:relative;border-radius:14px;
+  border:2.5px solid var(--gold);outline:1.5px solid #CDB27C;outline-offset:-8.5px;
+  background:linear-gradient(180deg,#FDf8E8 0,#FCF6E3 40%,#F8EFD4 100%);box-shadow:var(--shadow)}
+.card::after,.vcard::after,.scard::after,.life-card::after,.hero::after,.sec-head::after,.dex::after{
+  content:"";position:absolute;inset:-2.5px;z-index:3;pointer-events:none;border-radius:14px;
+  background:
+   url("assets/orn/corner.png") left top/98px 98px no-repeat,
+   url("assets/orn/corner-tr.png") right top/98px 98px no-repeat,
+   url("assets/orn/corner-bl.png") left bottom/98px 98px no-repeat,
+   url("assets/orn/corner-br.png") right bottom/98px 98px no-repeat}
+.vcard::after,.life-card::after,.scard::after{background-size:76px 76px}
+.dex::after{background-size:62px 62px}
+/* jade dot spines */
+.card::before,.scard::before,.life-card::before{left:17px;top:44px;bottom:44px;opacity:1;
+  background-image:radial-gradient(circle at 5px 5px,#4C8A74 3.6px,#B9904F 4.4px,transparent 5.2px)}
+.vcard{padding:20px 36px 14px}
+.vcard::before{left:0;right:0;top:44px;bottom:44px;width:auto;opacity:1;
+  background-image:
+   radial-gradient(circle at 5px 5px,#4C8A74 3.6px,#B9904F 4.4px,transparent 5.2px),
+   radial-gradient(circle at 5px 5px,#4C8A74 3.6px,#B9904F 4.4px,transparent 5.2px);
+  background-size:10px 27px,10px 27px;background-position:15px 0,calc(100% - 15px) 0;background-repeat:repeat-y}
+/* jade banner with gold clouds */
+.sec-head{border-radius:14px;padding:18px 26px 20px;border:2.5px solid var(--gold);
+  outline:1.5px solid rgba(217,188,126,.95);outline-offset:-8.5px;
+  background:
+   url("assets/orn/cloud-gold.png") right -30px center/380px auto no-repeat,
+   linear-gradient(90deg,#24584A 0,#2E6B5C 38%,#4C8A74 72%,#7FA58E 100%);
+  box-shadow:var(--shadow)}
+.sec-head::before{display:none}
+.sec-head::after{background-size:66px 66px;opacity:.95}
+.sec-badge{font-weight:700;color:#4A3517;padding:8px 20px;z-index:2}
+.sec-head h2{font-family:"Cormorant Garamond","Huninn",serif;font-weight:700;color:#F7EDCF;
+  font-size:clamp(38px,5.4vw,52px);line-height:1.12;text-shadow:0 2px 3px rgba(16,44,36,.45);z-index:2}
+.sec-head h2 .tc{color:#E9D9A8}
+.sec-head h2::after{content:"";display:inline-block;width:66px;height:60px;margin-left:16px;vertical-align:-10px;
+  background:url("assets/orn/feathers.png") center/contain no-repeat}
+/* orange-gold plaque and round play buttons */
+.playbtn{position:relative;border-radius:10px;border:2.5px solid #A96F1F;outline:1.5px solid rgba(252,231,190,.95);
+  outline-offset:-6px;color:#FFF6DE;font-weight:700;padding:11px 30px;
+  background:linear-gradient(180deg,#EFB25C 0,#DE942F 52%,#C97A22 100%);
+  box-shadow:inset 0 1px 0 rgba(255,246,222,.7),var(--shadow-sm);text-shadow:0 1px 1px rgba(122,70,5,.45)}
+.playbtn:not(.tri)::before,.playbtn:not(.tri)::after{background:#FBE7BE;box-shadow:none}
+.playbtn.tri{border-radius:50%;outline:none;padding:0 0 0 5px;color:#FFF9EA;
+  border:3px solid #A96F1F;
+  background:radial-gradient(circle at 35% 26%,#F6CD7E 0,#E8A94E 42%,#D98A2B 72%,#BE741E 100%);
+  box-shadow:inset 0 0 0 3.5px rgba(251,231,190,.95),inset 0 0 0 5px rgba(169,111,31,.55),0 5px 12px rgba(122,80,20,.30)}
+.sline .spk{color:#FFF9EA;border:2.5px solid #A96F1F;
+  background:radial-gradient(circle at 35% 26%,#F6CD7E 0,#E8A94E 45%,#C97A22 100%);
+  box-shadow:inset 0 0 0 3px rgba(251,231,190,.95)}
+.hero .playbtn.tri::after,.guess-card .playbtn.tri::after{content:"";position:absolute;left:50%;bottom:-19px;
+  transform:translateX(-50%);width:96px;height:34px;pointer-events:none;
+  background:url("assets/orn/cloud-gold.png") center bottom/contain no-repeat}
+.gnext{background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);
+  outline-color:var(--gold-light);text-shadow:none}
+.gloss{color:#8A6420}
+u.g{text-decoration-color:var(--orange);text-decoration-thickness:3px}
+/* hero, as the reference */
+.hero{padding:34px 30px 40px;gap:26px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+   url("assets/orn/cloud-gold.png") 58% -34px/330px auto no-repeat,
+   url("assets/orn/cloud-gold.png") 38% calc(100% + 62px)/340px auto no-repeat,
+   url("assets/orn/cloud-gold.png") calc(100% + 60px) calc(100% + 40px)/300px auto no-repeat;
+  opacity:.9}
+.hero-txt{padding-right:64px}
+.kicker{color:#6B5326;font-weight:700;letter-spacing:.14em;font-size:15.5px;padding:9px 20px}
+.hero h1{color:var(--gold-brown);margin:20px 0 8px}
+.hero h1 .zh{color:#A65A3A}
+.hero .bigline{color:var(--ink)}
+.hero-dragon{position:absolute;z-index:2;top:44px;right:calc(45% + 2px);width:108px;pointer-events:none;
+  filter:drop-shadow(0 2px 2px rgba(122,90,40,.25))}
+.hero-art{width:min(540px,45%);padding:13px;border-radius:12px;border:2.5px solid var(--gold-dark);
+  outline:1.5px solid rgba(251,231,190,.9);outline-offset:-7px;
+  background:
+   url("assets/orn/cloud-gold.png") right -40px top -30px/220px auto no-repeat,
+   linear-gradient(160deg,#E7C887 0,#CFA55C 48%,#B9904F 100%);
+  box-shadow:0 8px 20px rgba(122,90,40,.30)}
+.hero-art img{border-radius:7px;border:2px solid rgba(143,106,46,.75)}
+.guess-title{color:var(--gold-brown)}
+.guess-title img{display:inline-block;width:52px;vertical-align:-12px;margin-left:10px}
+.stud{position:absolute;left:7px;width:36px;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(122,90,40,.35))}
+/* framed illustrations */
+.qimg,.dimg,.eimg,.line-img,.moral-row img,.scard img,.life-card img,.vote img,.vcard .art,.story-fig img{
+  border:2.5px solid #CDB27C;border-radius:10px}
+.story-fig{background:#F8EFD4;border:2.5px solid var(--gold);outline:1.5px solid #CDB27C;outline-offset:-7px;border-radius:12px;padding:14px}
+.story-fig .cap-zh{color:var(--orange-deep)}
+.story-sep{font-size:0;letter-spacing:0;height:44px;margin:20px auto;
+  background:url("assets/orn/flourish.png") center/contain no-repeat}
+/* vocabulary cards, as the reference */
+.vword2{color:var(--ink)}
+.vipa{color:#35618E}
+.vzh{color:var(--orange-deep)}
+.vex{color:var(--ink)}
+/* rows, choices, inputs */
+.para,.sline,.moral-row,.model-answer,.opt{background:#FFF9EA;border:2px solid #E0CB96;border-radius:11px}
+.sline:hover{background:#FBF0D2}
+.sline.playing{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--gold-light),var(--shadow-sm)}
+.opt:hover:not(:disabled){background:#FBF0D2;border-color:var(--gold)}
+.opt .letter,.gopt .gletter{color:#FFF6DE;border:2px solid #A96F1F;
+  background:radial-gradient(circle at 35% 26%,#F6CD7E,#DE942F 58%,#BE741E)}
+.opt.right{border-color:var(--right);background:var(--green-soft)}
+.opt.wrong{border-color:var(--wrong)}
+.vote,.gopt,.mcard,.review-card{background:#FFF9EA;border:2.5px solid #E0CB96;border-radius:12px}
+.vote:hover,.gopt:hover:not(:disabled),.mcard:hover:not(:disabled){border-color:var(--gold)}
+.vote.sel,.mcard.sel{border-color:var(--green);background:#EFF3DC}
+.vote .tick{background:var(--green-soft);color:var(--green-deep)}
+.predict{color:var(--green-deep)}
+.gopt.right .gletter{background:var(--right);border-color:var(--right)}
+.gdot{background:#F3E7C6;box-shadow:inset 0 0 0 3px var(--gold-light)}
+.gdot.now{background:#fff;box-shadow:inset 0 0 0 4px var(--orange)}
+.gdot.done{background:var(--green);box-shadow:inset 0 0 0 3px var(--green)}
+.gscore{color:var(--gold-brown)}
+.game-instr,.match-title,.kind-title{color:var(--gold-brown)}
+.blank,.mslot{border:3px dashed var(--gold);background:#FFF9EA;border-radius:10px}
+.blank .bnum{color:var(--gold-brown)}
+.blank.right,.mcard.right .mslot{border:3px solid var(--right);background:var(--green-soft)}
+.qnum{color:#F7EDCF;border-radius:9px;border:2.5px solid var(--gold-dark);
+  outline:1.5px solid rgba(217,188,126,.95);outline-offset:-5.5px;padding:7px 20px;font-weight:800;
+  background:linear-gradient(180deg,#4C8A74,#25624F)}
+/* sentences, as the reference */
+.dcard .pattern,.scard .spattern{background:linear-gradient(180deg,#E4F0F5,#D0E4EE);color:#2C5A78;font-weight:700;padding:9px 22px}
+.dcard .pattern-zh{color:var(--orange-deep)}
+.dtag{color:#6B5326;padding:6px 20px;font-weight:700}
+.dtag.blue,.dtag.green{color:#F7EDCF;border-color:var(--gold-dark);outline-color:rgba(217,188,126,.95);
+  background:linear-gradient(180deg,#4C8A74,#25624F)}
+.dtag.green::after{content:"";position:absolute;right:-58px;top:2px;width:64px;height:34px;pointer-events:none;
+  background:url("assets/orn/cloud-gold.png") left center/contain no-repeat}
+.dex{background:
+   url("assets/orn/cloud-blue.png") right -16px bottom -26px/300px auto no-repeat,
+   linear-gradient(180deg,#E4F0F5 0,#D6E8F0 100%);
+  padding:20px 24px;box-shadow:var(--shadow-sm)}
+.dex .core,.dexample .core{color:var(--core)}
+.answer-input{border:2.5px solid var(--gold);border-radius:11px;color:var(--ink);
+  outline:1.5px solid #CDB27C;outline-offset:-7.5px;
+  background-color:#FBF2DA;
+  background-image:
+   url("assets/orn/corner.png"),url("assets/orn/corner-tr.png"),
+   url("assets/orn/corner-bl.png"),url("assets/orn/corner-br.png");
+  background-position:left top,right top,left bottom,right bottom;
+  background-size:56px 56px;background-repeat:no-repeat;padding:14px 26px}
+.answer-input:focus{border-color:var(--green);background-color:#FFF9EA}
+.answer-dot{color:var(--gold-brown)}
+.ecard .starter{color:var(--gold-brown)}
+.full-sent{background:var(--green-soft);border:2px solid #B9D2B4;border-radius:11px}
+.story-tools{background:linear-gradient(180deg,#FCF6E3,#F3E7C6);border:2.5px solid var(--gold);
+  outline:1.5px solid var(--gold-light);outline-offset:-6.5px;border-radius:12px;color:#4A3517}
+.switch{border-color:var(--gold);background:#FFF9EA}
+.switch .knob{background:#F3E7C6;box-shadow:inset 0 0 0 3px var(--gold)}
+.switch[aria-checked="true"]{background:var(--green)}
+/* closing jade banners */
+.nextbanner,.kind-final{position:relative;border-radius:14px;border:2.5px solid var(--gold);
+  outline:1.5px solid rgba(217,188,126,.95);outline-offset:-8.5px;
+  background:
+   url("assets/orn/cloud-gold.png") right -24px bottom -40px/320px auto no-repeat,
+   linear-gradient(90deg,#24584A,#2E6B5C 45%,#5E947E 100%);
+  box-shadow:var(--shadow)}
+.kind-final p,.nextbanner .nt{color:#F7EDCF}
+.nextbanner .playbtn{color:#FFF6DE}
+@media(max-width:960px){.hero-dragon{display:none}.hero-txt{padding-right:0}}
+@media(max-width:860px){.hero-art{width:100%}.sec-head{background-size:260px auto,auto}}
+@media(max-width:640px){
+  .top-title{padding-right:70px}
+  .top-title::after{width:62px;height:60px;top:-8px}
+  .sec-head{padding:16px 18px 18px;flex-wrap:wrap}
+  .sec-head h2::after{width:48px;height:44px;margin-left:10px}
+  .card::after,.hero::after{background-size:74px 74px}
+  .hero{padding:26px 20px 34px}
+  .dex{background-size:200px auto,auto}
+  .vcard{padding:18px 32px 12px}
+  nav.tabs button{padding:10px 20px}
+}
+
+/* tab plaque scroll corners; square vocab art; calm clouds on phones */
+nav.tabs button{background-image:
+  url("assets/orn/corner.png"),url("assets/orn/corner-tr.png"),
+  url("assets/orn/corner-bl.png"),url("assets/orn/corner-br.png"),
+  linear-gradient(180deg,#FCF6E3,#F3E7C6);
+  background-position:left top,right top,left bottom,right bottom,0 0;
+  background-size:36px 36px,36px 36px,36px 36px,36px 36px,auto;background-repeat:no-repeat}
+nav.tabs button.active{background-image:
+  url("assets/orn/corner.png"),url("assets/orn/corner-tr.png"),
+  url("assets/orn/corner-bl.png"),url("assets/orn/corner-br.png"),
+  linear-gradient(180deg,#4C8A74 0,#2E6B5C 55%,#25624F 100%);background-position:left top,right top,left bottom,right bottom,0 0;background-size:36px 36px,36px 36px,36px 36px,36px 36px,auto;background-repeat:no-repeat}
+nav.tabs button::before,nav.tabs button::after{display:none}
+.gopt img,.mart img,.review-card img{aspect-ratio:4/3;object-position:center 38%}
+@media(max-width:860px){
+  .hero::before{background:url("assets/orn/cloud-gold.png") calc(100% + 70px) calc(100% + 52px)/260px auto no-repeat;opacity:.85}
+}
+
+/* Illustrations are the original pictures, shown exactly as they are — no colour filters. */
+/* gold ornaments keep their own shading, no colour filter */
+section.view img.hero-dragon{filter:drop-shadow(0 2px 2px rgba(122,90,40,.25))}
+section.view img.stud{filter:drop-shadow(0 2px 3px rgba(122,90,40,.35))}
+
+/* decorative serifs draw 11 like Roman II, so digits in those headings are
+   set in Lexend — plain, clear Arabic numerals, sized to sit with the caps.
+   Everywhere else (49 days, 7 / 30 / 49 / 100 days, Q1-Q8, Round / Group,
+   scores, the JOURNEY TO THE WEST 11 plaque) is already Lexend. */
+.num{font-family:"Lexend","Noto Sans",sans-serif;font-variant-numeric:lining-nums}
+.top-title .num{font-size:.84em;font-weight:600;letter-spacing:-.01em}
+.sec-head h2 .num{font-size:.82em;font-weight:700;letter-spacing:-.01em}
+
+/* ===== 標題＋分頁：照 iong 參考圖（金色立體字・悟空頭像・圖標按鈕） ===== */
+.topbar{padding-top:22px}
+.title-row{display:flex;align-items:center;gap:20px}
+.top-title{font-family:var(--font);padding-right:0;line-height:1.05}
+.top-title::after{display:none}
+.title-gold{position:relative;display:inline-block;
+  font-family:"Baloo 2","Lexend",sans-serif;font-weight:800;letter-spacing:.01em;
+  font-size:clamp(36px,5.4vw,60px);line-height:1.16;
+  color:#6E4A1B;-webkit-text-stroke:.075em #6E4A1B;
+  text-shadow:0 .04em 0 #5A3B12,0 .08em .11em rgba(90,59,18,.30)}
+.title-gold::after{content:attr(data-text);position:absolute;left:0;top:0;
+  -webkit-text-stroke:0;text-shadow:none;
+  background:linear-gradient(180deg,#FCE7AC 0%,#F6D27A 30%,#E9B44C 52%,#D1952F 74%,#EDC166 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.top-title small{font-family:"Lexend",sans-serif;font-size:clamp(13px,1.6vw,17px);font-weight:600;
+  letter-spacing:.38em;color:#6B5133;margin-top:2px}
+.wukong-head{width:clamp(92px,11vw,138px);flex:none;margin-top:-8px;
+  filter:drop-shadow(0 3px 3px rgba(122,90,40,.22))}
+/* rounded gold-edged tab buttons with picture icons, coloured as the reference */
+nav.tabs{gap:11px;margin:22px 0 24px}
+nav.tabs button{display:inline-flex;align-items:center;gap:10px;
+  font-family:"Lexend","Huninn",sans-serif;font-weight:700;font-size:20px;color:#4A3520;
+  padding:9px 22px 9px 15px;border-radius:17px;border:2px solid #C9A86A;outline:none;
+  background:linear-gradient(180deg,#FFFBEF,#FBEFD2);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 3.5px rgba(217,188,126,.55),0 3px 0 rgba(160,125,70,.28),0 7px 14px rgba(122,90,40,.12)}
+nav.tabs button:hover{background:linear-gradient(180deg,#FFFDF4,#FCEFCB);transform:translateY(-1px)}
+nav.tabs button .tab-ico{height:38px;width:auto;flex:none;filter:drop-shadow(0 1px 1px rgba(122,90,40,.25))}
+nav.tabs button .ico-cloud{height:30px}
+nav.tabs button .ico-open{height:34px}
+nav.tabs button[data-view="parte"]{padding-left:28px}
+nav.tabs button[data-view="warm"]{color:#fff;border-color:#B9904F;
+  background:linear-gradient(180deg,#63AC93 0,#48917A 55%,#3A7D67 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 3.5px rgba(217,188,126,.8),0 3px 0 rgba(37,98,79,.4),0 7px 14px rgba(37,98,79,.20);
+  text-shadow:0 1px 1px rgba(16,60,48,.35)}
+nav.tabs button[data-view="game"]{background:linear-gradient(180deg,#FBD9A6 0,#F6C07C 60%,#F0AE66 100%)}
+nav.tabs button[data-view="story"]{background:linear-gradient(180deg,#FBE9B4 0,#F7DC94 60%,#F2CF7C 100%)}
+/* selected: its own colour, deeper, with a glowing gold edge */
+nav.tabs button.active{color:#4A3520;border-color:#A97C2B;
+  background:linear-gradient(180deg,#F7E3B2,#EFD08C);
+  box-shadow:inset 0 0 0 2px rgba(255,250,230,.9),0 0 0 3px rgba(240,199,95,.95),0 0 16px rgba(232,185,76,.75),0 6px 14px rgba(122,90,40,.22)}
+nav.tabs button[data-view="warm"].active{color:#fff;border-color:#A97C2B;
+  background:linear-gradient(180deg,#4E9A81 0,#35745F 55%,#2A6250 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 0 3px rgba(240,199,95,.95),0 0 16px rgba(232,185,76,.8),0 6px 14px rgba(37,98,79,.30)}
+nav.tabs button[data-view="game"].active{background:linear-gradient(180deg,#F6C07C,#EA9A4E)}
+nav.tabs button[data-view="story"].active{background:linear-gradient(180deg,#F7DC94,#EBC261)}
+
+/* ===== 首頁主卡：照 iong 參考圖（白底・金色細邊・粉彩祥雲） ===== */
+.hero{background:#FFFDF8;border:2px solid #D9BE8A;outline:none;border-radius:28px;
+  box-shadow:0 3px 0 rgba(160,125,70,.14),0 12px 26px rgba(122,90,40,.10);
+  padding:44px 46px 78px;gap:34px;align-items:center;overflow:hidden}
+.hero::before,.hero::after{display:none}
+.hcloud{position:absolute;z-index:0;pointer-events:none}
+.hc1{width:190px;left:37%;top:8px}          /* top centre, cream */
+.hc2{width:180px;left:48%;top:-34px}        /* top centre, blue behind */
+.hc3{width:150px;left:59%;top:26px}         /* top, small cream */
+.hc4{width:140px;right:-46px;top:34px}      /* top right edge, blue */
+.hc5{width:130px;left:44.5%;top:24%}        /* small blue left of picture */
+.hc6{width:185px;left:19%;bottom:-38px}     /* bottom centre, blue */
+.hc7{width:250px;left:37%;bottom:-34px}     /* bottom centre, cream wisp */
+.hc8{width:200px;right:13%;bottom:-34px}    /* bottom right, cream */
+.hc9{width:165px;right:2%;bottom:-8px}      /* bottom right, small cream */
+.hc10{width:130px;right:-40px;bottom:-30px} /* bottom right edge, blue */
+.hero-txt{padding-right:0;position:relative;z-index:1}
+.hero .kicker{background:#F7EDC8;border:2px solid #E3D29E;outline:none;border-radius:999px;
+  color:#3E6B4F;font-family:"Lexend",sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:.17em;padding:10px 24px;box-shadow:none}
+.hero h1{color:#4A2E18;font-family:"Lexend","Huninn",sans-serif;font-weight:800;
+  letter-spacing:-.015em;font-size:clamp(44px,5.6vw,66px);line-height:1.14;margin:26px 0 0}
+.hero h1 .zh{color:#B85C38;font-size:.5em;font-weight:700;margin-top:12px;letter-spacing:.04em}
+.hero-line{align-items:flex-end;gap:8px;flex-wrap:nowrap;margin-top:26px;justify-content:space-between}
+.hero .bigline{color:#3E2A18;font-weight:600;font-size:clamp(24px,2.7vw,30px);line-height:1.55;
+  margin:0;flex:0 1 365px;min-width:0;position:relative;z-index:1}
+.hero .playbtn.tri{width:76px;height:76px;min-width:76px;min-height:76px;font-size:30px;
+  margin-bottom:40px;border:3px solid #D97E26;color:#fff;
+  background:radial-gradient(circle at 35% 26%,#FBC67E 0,#F5A44C 48%,#EC8A2E 100%);
+  box-shadow:inset 0 2px 0 rgba(255,246,222,.8),0 6px 14px rgba(190,110,25,.35)}
+.hero .playbtn.tri::after{content:"";position:absolute;left:50%;bottom:-64px;z-index:-1;
+  transform:translateX(-50%);width:200px;height:114px;pointer-events:none;
+  background:url("assets/orn/cloud-y.png") center/contain no-repeat}
+.hero .playbtn.tri:hover,.hero .playbtn.tri:active{transform:none}
+.hero-art{width:min(560px,50%);padding:12px;border-radius:22px;border:2px solid #D9BE8A;outline:none;
+  background:#FFFDF6;box-shadow:0 4px 14px rgba(122,90,40,.12);position:relative;z-index:1}
+.hero-art img{border:none;border-radius:13px;width:100%;height:auto}
+@media(max-width:960px){
+  .hero{padding:36px 30px 84px}
+  .hc5{display:none}
+}
+@media(max-width:860px){
+  .hero{flex-direction:column;align-items:stretch;gap:26px;padding:32px 24px 92px}
+  .hero-art{width:100%}
+  .hero .bigline{max-width:none}
+  .hc1{left:auto;right:16%;width:150px;top:2px}
+  .hc2{left:auto;right:-30px;width:150px;top:-30px}
+  .hc3,.hc4{display:none}
+  .hc6{left:-30px;width:160px}
+  .hc7{left:30%;width:210px}
+  .hc8{right:6%;width:170px}
+  .hc9,.hc10{display:none}
+}
+@media(max-width:560px){
+  .title-row{gap:10px}
+  .wukong-head{width:86px}
+  nav.tabs{gap:9px}
+  nav.tabs button{font-size:19px;padding:8px 18px 8px 13px;gap:8px;border-radius:15px}
+  nav.tabs button .tab-ico{height:32px}
+  nav.tabs button .ico-cloud{height:25px}
+  nav.tabs button[data-view="parte"]{padding-left:20px}
+  .hero{padding:28px 20px 88px;border-radius:24px}
+  .hero h1{font-size:42px;margin-top:20px}
+  .hero .kicker{font-size:13px;letter-spacing:.13em;padding:8px 18px}
+  .hero-line{gap:4px;margin-top:20px}
+  .hero .playbtn.tri{width:66px;height:66px;min-width:66px;min-height:66px;margin-bottom:26px}
+  .hero .playbtn.tri::after{width:175px;height:100px;bottom:-48px}
+}
+
+/* ===== Make a guess：照 iong 參考圖（奶油大圓角卡・棕色粗體・四張白卡） ===== */
+.guess-card{background:#FBF4DF;border:none;outline:none;border-radius:30px;
+  box-shadow:0 3px 0 rgba(160,125,70,.10),0 12px 26px rgba(122,90,40,.10);
+  padding:46px 48px 42px}
+.guess-card::before,.guess-card::after{display:none}
+.guess-title{color:#7C5220;font-family:"Lexend","Huninn",sans-serif;font-weight:800;
+  letter-spacing:-.015em;font-size:clamp(38px,4.8vw,56px);line-height:1.15;margin:0}
+.guess-title img{display:inline-block;width:clamp(66px,7vw,88px);vertical-align:-16px;margin-left:14px}
+.guess-q{display:flex;align-items:center;gap:20px;margin:26px 0 30px}
+.guess-q p{flex:1;min-width:0;margin:0;color:#221A12;font-weight:700;
+  font-size:clamp(24px,3vw,33px);line-height:1.45;letter-spacing:-.01em}
+.guess-card .playbtn.tri{width:74px;height:74px;min-width:74px;min-height:74px;font-size:29px;
+  border:none;color:#fff;text-shadow:none;
+  background:radial-gradient(circle at 38% 28%,#F8BE77 0,#F3A44E 55%,#EE973B 100%);
+  box-shadow:0 5px 12px rgba(190,110,25,.30)}
+.guess-card .playbtn.tri::after{display:none}
+.guess-card .vote-grid{grid-template-columns:repeat(4,1fr);gap:20px;margin-top:0}
+.guess-card .vote{background:#fff;border:3px solid #fff;border-radius:22px;padding:14px 14px 22px;
+  box-shadow:0 3px 0 rgba(160,125,70,.08),0 9px 20px rgba(122,90,40,.10)}
+.guess-card .vote:hover{border-color:#EAD9AC;transform:translateY(-3px)}
+.guess-card .vote img{border:none;border-radius:14px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.guess-card .vote .vword{color:#221A12;font-weight:700;font-size:clamp(27px,2.8vw,34px);
+  line-height:1.3;margin-top:18px;letter-spacing:-.01em}
+.guess-card .vote.sel{border-color:var(--green);background:#fff;
+  box-shadow:0 0 0 3px rgba(62,125,107,.25),0 10px 22px rgba(122,90,40,.14)}
+.guess-card .vote .tick{margin-top:10px}
+.guess-card .predict{margin:22px 0 0}
+/* sentence scaffold under the guess question */
+.scaffold-card{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid #EAD9AC;
+  border-radius:22px;padding:22px 26px;margin:0 0 28px;
+  box-shadow:0 3px 0 rgba(160,125,70,.08),0 9px 20px rgba(122,90,40,.10)}
+.scaffold-sent{flex:1;min-width:0;margin:0;color:#221A12;font-weight:700;
+  font-size:clamp(28px,3.8vw,40px);line-height:1.5;letter-spacing:-.01em}
+.scaffold-blank{display:inline-block;min-width:205px;text-align:center;padding:0 10px;
+  color:#C9A86A;border-bottom:5px dashed var(--orange);line-height:1.35;vertical-align:baseline}
+.scaffold-blank.filled{color:var(--core);border-bottom:5px solid var(--green)}
+.guess-card .scaffold-card .playbtn.tri{width:68px;height:68px;min-width:68px;min-height:68px;font-size:26px;flex:none}
+.guess-card .scaffold-card .playbtn.tri:disabled{opacity:.35;cursor:default}
+@media(max-width:560px){
+  .scaffold-card{gap:14px;padding:18px 18px;margin-bottom:22px}
+  .scaffold-blank{min-width:150px}
+  .guess-card .scaffold-card .playbtn.tri{width:58px;height:58px;min-width:58px;min-height:58px;font-size:23px}
+}
+@media(max-width:900px){
+  .guess-card{padding:36px 28px 34px}
+  .guess-card .vote-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+@media(max-width:560px){
+  .guess-card{padding:30px 20px 30px;border-radius:24px}
+  .guess-title img{vertical-align:-12px;margin-left:10px}
+  .guess-q{gap:14px;margin:20px 0 24px}
+  .guess-card .playbtn.tri{width:64px;height:64px;min-width:64px;min-height:64px;font-size:25px}
+  .guess-card .vote{padding:10px 10px 16px}
+  .guess-card .vote .vword{font-size:25px;margin-top:12px}
+}
+
+/* ===== 全程式統一：深綠祥雲橫幅・奶油金邊中式框・橙金播放鈕（照 iong 參考圖） ===== */
+/* tabs: all pale cream, only the chosen one orange */
+nav.tabs button,nav.tabs button[data-view="warm"],nav.tabs button[data-view="game"],nav.tabs button[data-view="story"]{
+  color:#4A3520;text-shadow:none;border:2px solid #C9A86A;
+  background:linear-gradient(180deg,#FFFBEF,#FBF0D6);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 3.5px rgba(217,188,126,.5),0 3px 0 rgba(160,125,70,.24),0 7px 14px rgba(122,90,40,.10)}
+nav.tabs button:hover{background:linear-gradient(180deg,#FFFDF4,#FBEBC8)}
+nav.tabs button.active,nav.tabs button[data-view="warm"].active,nav.tabs button[data-view="game"].active,nav.tabs button[data-view="story"].active{
+  color:#452A12;text-shadow:none;border-color:#B98A3E;
+  background:linear-gradient(180deg,#FBD5A4 0,#F6BE7E 55%,#F0A85E 100%);
+  box-shadow:inset 0 0 0 2.5px rgba(255,250,238,.95),inset 0 0 0 4px rgba(217,170,95,.65),0 3px 0 rgba(160,110,45,.35),0 8px 16px rgba(190,120,40,.20)}
+/* banner: deep green, gold double line, scrollwork corners, teal-gold clouds */
+.sec-head{overflow:hidden;min-height:118px;padding:22px 38px;gap:24px;border-radius:18px;
+  border:2.5px solid #A97C2B;outline:none;
+  background:
+   url("assets/orn/clouds-teal.png") right -22px center/430px auto no-repeat,
+   linear-gradient(90deg,#1D4538 0,#245447 46%,#316857 78%,#3C7462 100%);
+  box-shadow:0 3px 0 rgba(160,125,70,.18),0 12px 24px rgba(29,69,56,.20)}
+.sec-head::before{content:"";display:block;position:absolute;inset:6px;z-index:1;pointer-events:none;
+  border:1.5px solid rgba(222,196,135,.92);border-radius:13px;background:none}
+.sec-head::after{inset:0;z-index:2;border-radius:18px;background-size:88px 88px;opacity:1}
+.sec-badge{z-index:3;background:#FBF3DC;color:#452A12;font-family:"Lexend",sans-serif;font-weight:800;
+  font-size:21px;padding:13px 26px;border-radius:14px;border:2px solid #C9A86A;outline:none;
+  box-shadow:inset 0 0 0 3px #FBF3DC,inset 0 0 0 4.5px #D9BC7E,0 3px 8px rgba(10,35,28,.25)}
+.sec-head h2{z-index:3;color:#F8EFD2;font-family:"Cormorant Garamond","Huninn",serif;font-weight:700;
+  font-size:clamp(38px,4.6vw,54px);line-height:1.1;letter-spacing:.005em;text-shadow:0 2px 3px rgba(10,35,28,.35)}
+.sec-head h2::after{width:58px;height:74px;margin-left:18px;vertical-align:-20px;
+  background:url("assets/orn/feathers.png") center/contain no-repeat}
+.sec-head h2 .tc{color:#E9D9A8}
+.sec-head .head-monkey{display:inline-block;width:78px;vertical-align:-18px;margin-left:16px}
+.sec-head.vocab-head h2::after{display:none}
+/* cream cards in a gold Chinese frame: double line, fret corners, side diamonds */
+.card:not(.guess-card),.vcard,.scard,.life-card{background:#FCF6E3;border:1.5px solid #C9A86A;outline:none;
+  border-radius:18px;z-index:0;box-shadow:0 3px 0 rgba(160,125,70,.10),0 12px 26px rgba(122,90,40,.10)}
+.card:not(.guess-card){padding:38px 42px}
+.vcard{padding:32px 34px 26px}
+.scard,.life-card{padding:34px 36px 30px}
+.card:not(.guess-card)::before,.vcard::before,.scard::before,.life-card::before{
+  content:"";position:absolute;inset:7px;left:7px;right:7px;top:7px;bottom:7px;width:auto;z-index:-1;pointer-events:none;
+  border:1.5px solid #CDB27C;border-radius:12px;opacity:1;
+  background:
+   url("assets/orn/fret.svg") left -4px top -4px/42px 42px no-repeat,
+   url("assets/orn/fret-tr.svg") right -4px top -4px/42px 42px no-repeat,
+   url("assets/orn/fret-bl.svg") left -4px bottom -4px/42px 42px no-repeat,
+   url("assets/orn/fret-br.svg") right -4px bottom -4px/42px 42px no-repeat}
+.card:not(.guess-card)::after,.vcard::after,.scard::after,.life-card::after{
+  content:"";position:absolute;inset:14px;z-index:-1;pointer-events:none;
+  border:1.5px solid #E2CD97;border-radius:9px;
+  background:
+   url("assets/orn/diamond.svg") left -9px center/24px 32px no-repeat,
+   url("assets/orn/diamond.svg") right -9px center/24px 32px no-repeat}
+.dex::after{display:none}
+.dex{border:1.5px solid #C9A86A;outline:none;border-radius:14px}
+/* orange-gold play buttons, clean rounded shape as the reference */
+.playbtn{border-radius:14px;border:2px solid #B97A24;outline:none;color:#fff;
+  background:linear-gradient(180deg,#F3C37C 0,#EBA94E 52%,#E09535 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,246,222,.85),inset 0 0 0 3px rgba(255,240,205,.45),0 4px 10px rgba(180,115,30,.28);
+  text-shadow:0 1px 1px rgba(140,85,10,.35);padding:11px 28px}
+.playbtn:not(.tri)::before,.playbtn:not(.tri)::after{display:none}
+.playbtn.tri{border-radius:50%;border:2.5px solid #B97A24;color:#fff;
+  background:radial-gradient(circle at 36% 26%,#F7D08C 0,#F0B45E 46%,#E29A38 100%);
+  box-shadow:inset 0 0 0 3.5px rgba(255,240,205,.9),inset 0 0 0 5px rgba(185,122,36,.5),0 5px 12px rgba(180,115,30,.30)}
+.guess-card .playbtn.tri{border:none;box-shadow:0 5px 12px rgba(190,110,25,.30)}
+.hero .playbtn.tri{border:3px solid #D97E26}
+.gnext{background:linear-gradient(180deg,#FFFBEF,#FBF0D6);color:var(--green-deep);border-color:#C9A86A;text-shadow:none}
+/* vocabulary, as the reference: three framed cards a row */
+.vocab-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard .art{border:1.5px solid #C9A86A;border-radius:14px;overflow:hidden;background:#FBF3DE}
+.vcard .art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.vbody{padding:20px 2px 4px}
+.vword2{color:#3A2412;font-family:"Lexend",sans-serif;font-weight:800;font-size:clamp(38px,3.6vw,48px);letter-spacing:-.015em}
+.vipa{color:#35618E;font-size:26px;font-weight:600;margin:8px 0 2px}
+.vzh{color:#9A6E24;font-size:23px;font-weight:700;margin:2px 0 18px}
+.vcard .playbtn.small{font-size:21px;font-weight:700;padding:11px 30px;min-height:52px}
+.vex{color:#3A2A18;font-size:23px;font-weight:600;line-height:1.6;margin:22px 0 18px;min-height:74px}
+.vcard .playbtn.tri{width:68px;height:68px;min-width:68px;min-height:68px;font-size:27px}
+/* the same language inside every other section */
+.para,.sline,.moral-row,.model-answer,.opt{background:#FFF9EA;border:1.5px solid #E0CB96;border-radius:14px}
+.gopt,.mcard,.review-card{background:#FFF9EA;border:2px solid #E0CB96;border-radius:16px}
+.gopt img,.mart img,.review-card img{aspect-ratio:3/2;object-fit:cover;object-position:center;border:1.5px solid #E0CB96;border-radius:11px}
+.qimg,.dimg,.eimg,.line-img,.moral-row img,.scard img,.life-card img,.story-fig img{border:1.5px solid #C9A86A;border-radius:13px}
+.story-fig{background:#FCF6E3;border:1.5px solid #C9A86A;outline:none;border-radius:16px}
+.chip,.roundbtn,.mgroupbtn{border:2px solid #C9A86A;outline:none;border-radius:14px;color:#4A3520;
+  background:linear-gradient(180deg,#FFFBEF,#FBF0D6)}
+.roundbtn,.mgroupbtn{color:var(--green-deep)}
+.roundbtn.active,.mgroupbtn.active{color:#452A12;border-color:#B98A3E;
+  background:linear-gradient(180deg,#FBD5A4,#F0A85E)}
+.mword.sel{color:#452A12;background:linear-gradient(180deg,#FBD5A4,#F0A85E);border-color:#B98A3E}
+.dtag,.dcard .pattern,.scard .spattern,.patterns span{outline:none;border:1.5px solid #C9A86A;border-radius:999px}
+.dcard .pattern,.scard .spattern{border-color:#A9C6D4}
+.qnum{border:2px solid #A97C2B;outline:none;border-radius:12px;background:linear-gradient(180deg,#2C6250,#1F4C3E)}
+.answer-input{border:1.5px solid #C9A86A;outline:none;border-radius:14px;background-image:none;background-color:#FFF9EA}
+.story-tools{border:1.5px solid #C9A86A;outline:none;border-radius:16px;background:#FCF6E3}
+.nextbanner,.kind-final{border:2.5px solid #A97C2B;outline:none;border-radius:18px;
+  background:
+   url("assets/orn/clouds-teal.png") right -30px center/420px auto no-repeat,
+   linear-gradient(90deg,#1D4538,#245447 50%,#316857 100%)}
+.kind-final p,.nextbanner .nt{position:relative;z-index:1;text-shadow:0 2px 3px rgba(10,35,28,.4)}
+.game-instr,.match-title,.kind-title{color:#7C5220}
+.gfeedback .gipa{color:#35618E}
+.gfeedback .gzh,.review-card .rzh,.story-fig .cap-zh,.scard .szh{color:#9A6E24}
+@media(max-width:1020px){.vocab-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .sec-head{background-size:360px auto,auto;padding:20px 28px;min-height:104px}
+  .card:not(.guess-card){padding:34px 32px}
+}
+@media(max-width:640px){
+  .vocab-grid{grid-template-columns:1fr}
+  .sec-head{padding:18px 20px;gap:14px;flex-wrap:wrap;min-height:0;
+    background:url("assets/orn/clouds-teal.png") right -150px center/300px auto no-repeat,
+    linear-gradient(90deg,#1D4538,#245447 55%,#316857 100%)}
+  .sec-head::after{background-size:62px 62px}
+  .sec-badge{font-size:19px;padding:10px 20px}
+  .sec-head h2{font-size:36px}
+  .sec-head h2::after{width:42px;height:54px;margin-left:12px;vertical-align:-14px}
+  .sec-head .head-monkey{width:60px;vertical-align:-13px}
+  .card:not(.guess-card),.scard,.life-card{padding:30px 26px}
+  .vcard{padding:28px 28px 24px}
+}
+#view-story .sec-head h2,#view-parte .sec-head h2{font-size:clamp(32px,3.8vw,45px)}
+@media(max-width:640px){#view-story .sec-head h2,#view-parte .sec-head h2{font-size:31px}}
+
+/* ===== 橫幅：照 iong 參考圖（奶油雙層框・金色海棠角細線・雲形標籤・淺色祥雲線描） =====
+   祥雲線描與雲形標籤直接取自參考圖本身；不再用青金實心雲與金卷草角。 */
+.sec-head,.nextbanner,.kind-final{position:relative;overflow:hidden;border-radius:28px;
+  border:1px solid #DFCFA2;outline:none;
+  background:linear-gradient(180deg,#F8F1DC 0,#F5ECD2 55%,#F1E4C2 100%);
+  box-shadow:0 3px 0 rgba(160,125,70,.14),0 12px 24px rgba(122,90,40,.13)}
+/* deep-green panel with the pale line-drawn clouds on the right */
+.sec-head::before,.nextbanner::before,.kind-final::before{content:"";display:block;position:absolute;
+  inset:17px;width:auto;height:auto;z-index:0;pointer-events:none;border:none;border-radius:14px;
+  background:linear-gradient(90deg,#2F5748 0,#3C6959 55%,#527E6A 100%)}
+/* thin gold line with little notched corners, between cream edge and green */
+.sec-head::after,.nextbanner::after,.kind-final::after{content:"";position:absolute;inset:2px;z-index:1;
+  pointer-events:none;background:none;border-radius:0;opacity:1;
+  border:32px solid transparent;
+  border-image:url("assets/orn/banner-frame.svg") 64 / 32px stretch}
+.sec-head{min-height:134px;padding:27px 44px 27px 42px;gap:20px}
+/* cream cloud plaque with its little cloud tail at the lower right */
+.sec-badge{z-index:3;flex:none;width:156px;height:80px;padding:0 19px 13px 4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:url("assets/orn/banner-badge.png") center/100% 100% no-repeat;
+  border:none;outline:none;border-radius:0;box-shadow:none;
+  color:#45301A;font-family:"Lexend",sans-serif;font-weight:800;font-size:22px;letter-spacing:.005em}
+.sec-head h2{z-index:3;color:#F9F0D6;font-size:clamp(40px,4.8vw,57px);
+  text-shadow:0 2px 4px rgba(13,38,30,.35)}
+.sec-head h2::after{content:"";display:inline-block;width:68px;height:61px;margin-left:18px;vertical-align:-13px;
+  background:url("assets/orn/guess-head.png") center/contain no-repeat}
+.sec-head.vocab-head h2::after{display:none}
+.sec-head .head-monkey{width:68px;vertical-align:-13px;margin-left:18px}
+#view-story .sec-head h2,#view-parte .sec-head h2{font-size:clamp(34px,4vw,48px)}
+/* closing banners in the same frame */
+.nextbanner,.kind-final{padding:40px 48px}
+.kind-final p,.nextbanner .nt{position:relative;z-index:3;color:#F9F0D6;text-shadow:0 2px 4px rgba(13,38,30,.35)}
+.nextbanner .playbtn,.kind-final .playbtn{position:relative;z-index:3}
+@media(max-width:860px){
+  .sec-head{min-height:122px;padding:25px 36px 25px 38px}
+  .sec-head::before,.nextbanner::before,.kind-final::before{inset:15px}
+  .nextbanner,.kind-final{padding:36px 40px}
+}
+@media(max-width:640px){
+  .sec-head{min-height:0;padding:30px 30px 30px 32px;gap:8px 14px;flex-wrap:wrap;border-radius:24px}
+  .sec-head::before,.nextbanner::before,.kind-final::before{inset:13px;border-radius:12px;
+    background:linear-gradient(90deg,#2B5344 0,#376354 55%,#4C7864 100%)}
+  .sec-head::after,.nextbanner::after,.kind-final::after{inset:0}
+  .sec-badge{width:138px;height:71px;font-size:20px;padding:0 17px 15px 4px}
+  .sec-head h2{font-size:38px}
+  #view-story .sec-head h2,#view-parte .sec-head h2{font-size:33px}
+  .sec-head h2::after{width:56px;height:50px;margin-left:12px;vertical-align:-10px}
+  .sec-head .head-monkey{width:56px;vertical-align:-10px;margin-left:12px}
+  .nextbanner,.kind-final{padding:34px 32px;border-radius:24px}
+}
+/* Part D life scenes: which sentence? */
+.scene-title{font-size:clamp(32px,4.6vw,42px);font-weight:800;line-height:1.35;margin:38px 0 20px;color:#7C5220}
+.scene-top{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:28px;align-items:center}
+.scene-img{width:100%;height:auto;border:1.5px solid #C9A86A;border-radius:13px;box-shadow:var(--shadow-sm)}
+.scene-zh{font-size:clamp(26px,3.4vw,33px);font-weight:700;line-height:1.65;margin:16px 0 0}
+.scenecard .opts{margin-top:24px;gap:13px}
+.scenecard .opt{font-size:clamp(22px,2.8vw,27px);padding:17px 20px}
+.nb{white-space:nowrap}
+.scene-listen{margin-top:18px;display:flex;justify-content:flex-end}
+@media(max-width:860px){.scene-top{grid-template-columns:1fr;gap:18px}}
+
+/* Video: big 16:9 player centred in the same cream-and-gold frame */
+nav.tabs button .ico-play{height:36px}
+.video-card{padding:38px 42px}
+.video-frame{position:relative;width:100%;max-width:1080px;margin:0 auto;aspect-ratio:16/9;
+  background:#2B1D10;border:2px solid #C9A86A;border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(122,90,40,.22)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* answer reveal / closing read-aloud banner */
+.reveal-card{margin-top:20px}
+.kind-final .playbtn.tri{width:72px;height:72px;min-width:72px;min-height:72px;font-size:29px;flex:none}
+.homework-card{display:flex;align-items:center;gap:20px;background:#FFF9EA;border:3px solid #EAD9AC;
+  border-radius:22px;padding:24px 28px;margin-top:20px;
+  box-shadow:0 3px 0 rgba(160,125,70,.10),0 12px 24px rgba(122,90,40,.11)}
+.homework-card p{flex:1;min-width:0;margin:0;color:#221A12;font-weight:700;
+  font-size:clamp(25px,3.3vw,34px);line-height:1.55}
+.homework-card p strong{color:var(--orange-deep)}
+.homework-card .playbtn.tri{width:68px;height:68px;min-width:68px;min-height:68px;font-size:26px;flex:none}
+@media(max-width:560px){.homework-card{gap:14px;padding:20px}.homework-card .playbtn.tri{width:58px;height:58px;min-width:58px;min-height:58px;font-size:23px}}
+@media(max-width:640px){
+  .kind-final .playbtn.tri{width:62px;height:62px;min-width:62px;min-height:62px;font-size:25px}
+  .video-card{padding:28px 22px}
+  .video-frame{border-radius:11px}
+  nav.tabs button .ico-play{height:30px}
+  #view-video .sec-head h2{font-size:31px;white-space:nowrap}
+  #view-video .sec-head h2::after{width:48px;height:43px;margin-left:10px;vertical-align:-8px}
+}
+
+/* Listening: 10 small option chips under each blank, compact two rows */
+.bopts{gap:7px;margin-top:10px;max-width:660px}
+.bopts .bopt{font-size:19px;padding:5px 14px;border-radius:11px;line-height:1.4}
+@media(max-width:560px){.bopts{gap:6px}.bopts .bopt{font-size:17px;padding:4px 11px}}
+
+/* Vocabulary: small round play button beside the word, no big plaque */
+.vword-row{display:flex;align-items:center;justify-content:center;gap:12px}
+/* Vocabulary: one orange-gold line under each syllable, gap between segments */
+.vword2{display:inline-flex;line-height:1.15;padding-bottom:2px}
+.vword2 .syl{position:relative;padding-bottom:9px}
+.vword2 .syl::after{content:"";position:absolute;left:2.5px;right:2.5px;bottom:0;height:4.5px;
+  border-radius:999px;background:linear-gradient(90deg,#E09535,#D98A2B)}
+.vword2 .syl:only-child::after{left:1px;right:1px}
+.vcard .playbtn.tri.vplay{width:48px;height:48px;min-width:48px;min-height:48px;font-size:20px;padding:0 0 0 4px;flex:none}
+.vzh{margin-bottom:2px}
+.vex{margin-top:14px}
+
+/* Part E: sentence starters are deep-green banners; idea words are small orange-gold chips */
+.starter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+.estarter{width:100%;min-width:0;overflow-wrap:break-word;text-align:left;color:#F9F0D6;
+  background:linear-gradient(90deg,#2F5748 0,#3C6959 55%,#527E6A 100%);
+  border:2.5px solid #C9A86A;outline:1.5px solid rgba(217,188,126,.75);outline-offset:-7px;
+  border-radius:18px;padding:20px 26px;font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.35;
+  box-shadow:0 3px 0 rgba(47,87,72,.22),0 10px 22px rgba(47,87,72,.20);
+  text-shadow:0 2px 4px rgba(13,38,30,.35)}
+.estarter:hover{background:linear-gradient(90deg,#356252 0,#437461 55%,#5C8A74 100%)}
+.estarter .gloss{color:#E9D9A8;font-size:20px;text-shadow:none}
+.estarter.sel{border-color:#FFD166;outline-color:#FFF0B8;
+  background:linear-gradient(90deg,#2B5344 0,#376354 55%,#4C7864 100%);
+  box-shadow:0 0 0 4px rgba(255,209,102,.55),inset 0 0 0 2px rgba(255,240,184,.65),0 10px 22px rgba(47,87,72,.24)}
+.word-bank{gap:10px;margin-top:20px}
+.echip{background:linear-gradient(180deg,#FFF9EA,#FFF1D2);color:var(--ink);
+  border:2.5px solid var(--orange);outline:none;border-radius:999px;
+  padding:8px 19px;font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.35;
+  box-shadow:0 2px 0 rgba(217,138,43,.20),0 5px 12px rgba(122,90,40,.10)}
+.echip:hover{background:#FFE8C7}
+.echip .gloss{color:var(--orange-deep);font-size:17px}
+@media(max-width:860px){
+  .ecard .emain{width:100%;min-width:0}
+}
+@media(max-width:640px){
+  .estarter{padding:17px 19px;font-size:24px;border-radius:15px}
+  .estarter .gloss{font-size:17px}
+  .echip{padding:7px 15px;font-size:19px}
+  .echip .gloss{font-size:15px}
+}
+
+/* lesson flow: read-aloud in every part */
+.predict-row{display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;margin-top:14px}
+.predict-row .predict{margin:0;min-height:0}
+.predict-row .playbtn.tri{width:52px;height:52px;min-width:52px;min-height:52px;font-size:21px}
+.read-qa{display:flex;align-items:center;gap:16px;margin-top:16px;background:var(--green-soft);border:2px solid #B9D2A8;border-radius:14px;padding:16px 18px}
+.read-qa .qa-text{flex:1;min-width:0}
+.read-qa .qa-q{margin:0 0 6px;font-size:clamp(22px,3vw,27px);font-weight:700;line-height:1.55}
+.read-qa .qa-a{margin:0;font-size:clamp(22px,3vw,27px);font-weight:700;line-height:1.55;color:var(--green-deep)}
+.shadow-card{margin-top:20px}
+.shadow-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.shadow-head h3{margin:0;font-size:clamp(28px,3.6vw,34px);font-weight:800;line-height:1.3;color:var(--green-deep)}
+.shadow-progress{font-weight:800;font-size:22px;color:var(--orange-deep)}
+.shadow-btns{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.playbtn:disabled{opacity:.45;cursor:default;transform:none}
+.shadow-line{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border-radius:14px;background:#FFF9EA;border:2px solid #E0CB96;margin-bottom:11px;cursor:pointer}
+.shadow-line:hover{background:#FBF0D2}
+.shadow-line.playing{border-color:var(--green);background:var(--green-soft)}
+.shadow-line .snum{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green-soft);color:var(--green-deep);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.shadow-line .stext{flex:1;min-width:0;font-size:clamp(22px,2.8vw,26px);font-weight:500;line-height:1.6}
+.shadow-line .stext strong{color:var(--core)}
+.shadow-line .spk{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;border:2px solid var(--ink);padding:0}
+.dhead .playbtn.tri{width:48px;height:48px;min-width:48px;min-height:48px;font-size:20px}
+#view-parte .sec-badge{width:192px;font-size:20px}
+@media(max-width:640px){
+  .read-qa{padding:14px}
+  .shadow-btns{margin-left:0}
+  .shadow-line{padding:13px}
+  #view-parte .sec-badge{width:170px;font-size:18px}
+}
+
+/* ===== 整體配色：天庭紅牆金瓦（暖紅棕橫幅・奶油米白底・白／淺金卡・橙金點綴） =====
+   灰綠色全部退場；只有「答對」保留清爽的綠，方便學生分辨對錯。 */
+:root{
+  --cream:#F8ECD2; --cream2:#FFF6E3; --paper:#FFFDF8; --card:#FFFDF8;
+  --green:#A84A32; --green-soft:#F9E7D8; --green-deep:#7E3324;
+  --ink:#3B2416; --ink-soft:#7A5A3E;
+  --sky:#FBEED3; --sky-deep:#8A5A24;
+  --core:#9E2B1E;
+}
+body{background-color:#F8ECD2;background-image:
+  radial-gradient(ellipse 900px 480px at 50% -120px,rgba(255,252,242,.95),rgba(255,252,242,0) 70%),
+  radial-gradient(rgba(168,110,60,.10) 1px,transparent 1.4px),
+  linear-gradient(180deg,#FBF1DA 0,#F8ECD2 55%,#F4E3C2 100%);
+  background-size:auto,22px 22px,auto}
+/* cards: white to pale gold */
+.card:not(.guess-card),.vcard,.scard,.life-card{
+  background:linear-gradient(180deg,#FFFDF8 0,#FFF9EC 55%,#FFF3DC 100%)}
+.guess-card{background:linear-gradient(180deg,#FFF8E8,#FFF1D6)}
+.hero{background:#FFFDF8}
+.para,.sline,.moral-row,.model-answer,.opt,.shadow-line{background:#FFFDF8}
+.gopt,.mcard,.review-card,.vote{background:#FFFDF8}
+.scaffold-card,.homework-card{background:#FFFDF8}
+.story-fig{background:#FFF9EC}
+.story-tools{background:#FFF9EC}
+.answer-input{background-color:#FFFDF8}
+.answer-input:focus{border-color:#A84A32;background-color:#fff}
+.full-sent{background:#FFF1DC;border-color:#E8C99A}
+/* banners and closing cards: warm red-brown, like Heaven's red walls */
+.sec-head,.nextbanner,.kind-final{
+  background:linear-gradient(180deg,#FFF6E0 0,#F9ECD0 55%,#F3E0B8 100%)}
+.sec-head::before,.nextbanner::before,.kind-final::before{
+  background:
+   radial-gradient(ellipse 520px 200px at 88% -40px,rgba(255,205,130,.38),rgba(255,205,130,0) 62%),
+   linear-gradient(90deg,#6E2A1E 0,#8C3A26 42%,#A8502F 74%,#B86238 100%)}
+@media(max-width:640px){
+  .sec-head::before,.nextbanner::before,.kind-final::before{
+    background:
+     radial-gradient(ellipse 380px 170px at 92% -30px,rgba(255,205,130,.34),rgba(255,205,130,0) 62%),
+     linear-gradient(90deg,#6E2A1E 0,#8C3A26 48%,#A8502F 100%)}
+}
+.sec-head h2{color:#FFF3D6;text-shadow:0 2px 4px rgba(62,22,12,.45)}
+.sec-head h2 .tc{color:#FFD98A}
+.kind-final p,.nextbanner .nt{color:#FFF3D6;text-shadow:0 2px 4px rgba(62,22,12,.45)}
+.kind-final .gloss,.nextbanner .gloss{color:#FFD98A;font-size:.56em;font-weight:700;white-space:nowrap}
+.kind-final u.g,.nextbanner u.g{text-decoration-color:#FFC46B}
+/* Part E sentence starters: same red-brown; idea words stay orange-gold */
+.estarter{color:#FFF3D6;
+  background:
+   radial-gradient(ellipse 420px 160px at 92% -30px,rgba(255,205,130,.32),rgba(255,205,130,0) 62%),
+   linear-gradient(90deg,#6E2A1E 0,#8C3A26 48%,#A8502F 100%);
+  box-shadow:0 3px 0 rgba(110,42,30,.25),0 10px 22px rgba(110,42,30,.22);
+  text-shadow:0 2px 4px rgba(62,22,12,.45)}
+.estarter:hover{background:
+   radial-gradient(ellipse 420px 160px at 92% -30px,rgba(255,205,130,.36),rgba(255,205,130,0) 62%),
+   linear-gradient(90deg,#7A3020 0,#98422B 48%,#B45A34 100%)}
+.estarter .gloss{color:#FFD98A}
+.estarter.sel{border-color:#FFD166;outline-color:#FFF0B8;
+  background:
+   radial-gradient(ellipse 420px 160px at 92% -30px,rgba(255,205,130,.36),rgba(255,205,130,0) 62%),
+   linear-gradient(90deg,#65261A 0,#7E3324 48%,#9A4A2C 100%);
+  box-shadow:0 0 0 4px rgba(255,209,102,.55),inset 0 0 0 2px rgba(255,240,184,.65),0 10px 22px rgba(110,42,30,.26)}
+/* small labels and headings that used the grey-green */
+.qnum{background:linear-gradient(180deg,#A8502F,#7E3324);color:#FFF3D6}
+.dtag.blue,.dtag.green{background:linear-gradient(180deg,#A8502F,#7E3324);color:#FFF3D6}
+.hero .kicker{background:#FBEED3;border-color:#E8C99A;color:#8A3B2A}
+.roundbtn,.mgroupbtn{color:#7E3324}
+.gnext{color:#7E3324}
+.predict{color:#7E3324}
+.cbank-label{color:#7E3324}
+.shadow-head h3{color:#7E3324}
+.game-instr,.match-title,.kind-title,.scene-title,.guess-title{color:#8A4A22}
+.vipa,.gfeedback .gipa{color:#9A5B1E}
+.dcard .pattern,.scard .spattern{background:linear-gradient(180deg,#FDF0D8,#F8E3BC);color:#7E4A1F;border-color:#E0CB96}
+.dex{background:
+   url("assets/orn/cloud-gold.png") right -30px bottom -34px/280px auto no-repeat,
+   linear-gradient(180deg,#FDF0D8 0,#F9E7C4 100%)}
+@media(max-width:640px){.dex{background-size:190px auto,auto}}
+/* selection and progress in warm tones */
+.vote.sel,.mcard.sel{border-color:#A84A32;background:#FFF3DC}
+.guess-card .vote.sel{border-color:#A84A32;background:#fff;
+  box-shadow:0 0 0 3px rgba(168,74,50,.28),0 10px 22px rgba(122,90,40,.14)}
+.vote .tick{background:#FBE3C8;color:#7E3324}
+.scaffold-blank.filled{border-bottom-color:#A84A32}
+.switch[aria-checked="true"]{background:#A84A32}
+.gdot.done{background:#E08A2E;box-shadow:inset 0 0 0 3px #C97A22}
+.sline.playing{border-color:#E08A2E;box-shadow:inset 0 0 0 2px #F3D9A8,var(--shadow-sm)}
+.read-qa{background:#FFF1DC;border-color:#E8C99A}
+.read-qa .qa-a{color:#7E3324}
+.shadow-line.playing{border-color:#E08A2E;background:#FFF1DC}
+.shadow-line .snum{background:#FBE3C8;color:#7E3324}
+/* correct answers keep a clear, fresh green */
+.opt.right,.blank.right,.gopt.right,.mcard.right{background:#E4F3E0}
+.mcard.right .mslot{background:#E4F3E0;color:#256B38}
+
+
+/* Chinese in jf open huninn; English stays Lexend */
+.tc,.gloss,.para-zh,.vzh,.cap-zh,.hero h1 .zh,.sec-head h2 .tc{font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif}
+
+/* Listening speed: 0.5x / 0.75x / 1x */
+.speed-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;
+  background:#FFF9EC;border:2px solid #E0CB96;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm)}
+.speed-label{font-weight:800;font-size:22px;line-height:1.3;color:#7E3324;margin-right:4px}
+.speed-btn{border:2.5px solid var(--gold);border-radius:999px;min-height:52px;padding:9px 28px;
+  background:linear-gradient(180deg,#FFFDF8,#FFF3DC);color:var(--ink);
+  font-size:22px;font-weight:800;line-height:1.3;box-shadow:var(--shadow-sm)}
+.speed-btn:hover{background:#FBF0D2;transform:translateY(-1px)}
+.speed-btn.active{color:#FFF3D6;border-color:#8F6A2E;
+  background:linear-gradient(180deg,#A8502F,#7E3324);
+  box-shadow:inset 0 1px 0 rgba(255,243,214,.5),0 4px 10px rgba(126,51,36,.30);
+  text-shadow:0 1px 1px rgba(62,22,12,.4)}
+@media(max-width:560px){
+  .speed-bar{gap:8px;padding:10px 12px}
+  .speed-label{font-size:20px;margin-right:0}
+  .speed-btn{flex:1;padding:9px 8px;font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-row">
+      <span class="top-title"><span class="title-gold" data-text="Journey to the West 11">Journey to the West 11</span><small>TROUBLE IN HEAVEN</small></span>
+      <img class="wukong-head" src="assets/orn/wukong-head.png" alt="">
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="warm" class="active"><img class="tab-ico ico-cloud" src="assets/orn/icon-cloud.png" alt="">Warm-up</button>
+      <button data-view="vocab"><img class="tab-ico" src="assets/orn/icon-book.png" alt="">Vocabulary (A)</button>
+      <button data-view="game"><img class="tab-ico" src="assets/orn/icon-dice.png" alt="">Vocab Game</button>
+      <button data-view="video"><img class="tab-ico ico-play" src="assets/orn/icon-play.svg" alt="">Video</button>
+      <button data-view="quiz"><img class="tab-ico" src="assets/orn/icon-pencil.png" alt="">Quiz (B)</button>
+      <button data-view="watch"><img class="tab-ico" src="assets/orn/icon-headphones.png" alt="">Listening (C)</button>
+      <button data-view="story"><img class="tab-ico ico-open" src="assets/orn/icon-openbook.png" alt="">Story</button>
+      <button data-view="sent"><img class="tab-ico" src="assets/orn/icon-chat.png" alt="">Sentences (D)</button>
+      <button data-view="parte">Moral Lesson</button>
+    </nav>
+  </div>
+
+  <!-- Warm-up -->
+  <section class="view on" id="view-warm">
+    <div class="hero">
+      <img class="hcloud hc1" src="assets/orn/cloud-y.png" alt="">
+      <img class="hcloud hc2" src="assets/orn/cloud-b.png" alt="">
+      <img class="hcloud hc3" src="assets/orn/cloud-y-sm.png" alt="">
+      <img class="hcloud hc4" src="assets/orn/cloud-b-sm.png" alt="">
+      <img class="hcloud hc5" src="assets/orn/cloud-b-sm.png" alt="">
+      <img class="hcloud hc6" src="assets/orn/cloud-b.png" alt="">
+      <img class="hcloud hc7" src="assets/orn/cloud-y-wide.png" alt="">
+      <img class="hcloud hc8" src="assets/orn/cloud-y.png" alt="">
+      <img class="hcloud hc9" src="assets/orn/cloud-y-sm.png" alt="">
+      <img class="hcloud hc10" src="assets/orn/cloud-b-sm.png" alt="">
+      <div class="hero-txt">
+        <span class="kicker">JOURNEY TO THE WEST 11</span>
+        <h1>Trouble in<br>Heaven<span class="zh tc">天庭大亂</span></h1>
+        <div class="rowflex hero-line">
+          <p class="bigline">Erlang caught Wukong and brought him up to Heaven.</p>
+          <button class="playbtn tri" data-audio="assets/audio/warm-recap.mp3" aria-label="Listen">▶</button>
+        </div>
+      </div>
+      <div class="hero-art"><img src="assets/scene11.jpg" alt="Wukong leaping out of Laozi’s large pot while Laozi looks on worried"></div>
+    </div>
+    <div class="card guess-card">
+      <h2 class="guess-title">Make a guess!<img src="assets/orn/guess-head.png" alt=""></h2>
+      <div class="guess-q">
+        <p>What can hurt Wukong — swords, flames, lightning, or nothing?</p>
+        <button class="playbtn tri" data-audio="assets/audio/warm-q.mp3" aria-label="Listen">▶</button>
+      </div>
+      <div class="scaffold-card">
+        <p class="scaffold-sent" aria-live="polite">I think <span class="scaffold-blank" id="predictBlank">______</span> can hurt Wukong.</p>
+        <button class="playbtn tri" id="predictPlay" data-audio="" aria-label="Listen to the sentence" disabled>▶</button>
+      </div>
+      <div class="vote-grid" id="voteGrid">
+        <button class="vote" data-word="Swords"><img src="assets/guess-swords.webp" alt="A sword broken into pieces"><span class="vword">swords</span><span class="tick">✓ My guess</span></button>
+        <button class="vote" data-word="Flames"><img src="assets/guess-flames.webp" alt="Orange and yellow flames"><span class="vword">flames</span><span class="tick">✓ My guess</span></button>
+        <button class="vote" data-word="Lightning"><img src="assets/guess-lightning.webp" alt="Blue-grey clouds with yellow lightning bolts"><span class="vword">lightning</span><span class="tick">✓ My guess</span></button>
+        <button class="vote" data-word="Nothing"><img src="assets/guess-nothing.webp" alt="Wukong smiling and shrugging, as if nothing can hurt him"><span class="vword">nothing</span><span class="tick">✓ My guess</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vocabulary -->
+  <section class="view" id="view-vocab">
+    <div class="sec-head vocab-head"><span class="sec-badge">Part A</span><h2>Vocabulary<img class="head-monkey" src="assets/orn/guess-head.png" alt=""></h2></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- Vocab Game -->
+  <section class="view" id="view-game">
+    <div class="sec-head"><span class="sec-badge">Game</span><h2>Vocab Game</h2></div>
+    <div class="card">
+      <div class="game-top">
+        <div class="round-btns">
+          <button class="roundbtn active" data-round="1">Round 1</button>
+          <button class="roundbtn" data-round="2">Round 2</button>
+        </div>
+        <div class="game-meta">
+          <div class="gdots" id="gameDots" aria-hidden="true"></div>
+          <span class="gscore" id="gameScore">★ 0 / 5</span>
+        </div>
+      </div>
+      <div class="game-layout" id="gamePlay">
+        <div class="game-side">
+          <p class="game-instr">Listen.<br>Choose the picture.</p>
+          <button class="playbtn tri listen-big" id="gameListen" aria-label="Listen">▶</button>
+          <div class="gfeedback" id="gameFeedback" aria-live="polite"></div>
+        </div>
+        <div class="gopts" id="gameOpts"></div>
+      </div>
+      <div class="game-done" id="gameDone" hidden>
+        <div class="done-stars" id="doneStars"></div>
+        <p class="done-score" id="doneScore"></p>
+        <div class="done-btns">
+          <button class="playbtn listen-big" id="gameAgain">▶ Play again</button>
+          <button class="playbtn listen-big" id="gameNextRound" style="background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);outline-color:var(--gold-light);text-shadow:none"></button>
+        </div>
+        <div class="review-grid" id="gameReview"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="game-top" style="margin-bottom:0">
+        <h3 class="match-title">Match the words</h3>
+        <div class="round-btns">
+          <button class="mgroupbtn active" data-group="1">Group 1</button>
+          <button class="mgroupbtn" data-group="2">Group 2</button>
+        </div>
+        <div class="game-meta"><span class="gscore" id="matchScore">★ 0 / 5</span></div>
+      </div>
+      <div class="mwords" id="matchWords"></div>
+      <div class="mgrid" id="matchGrid"></div>
+      <div class="match-done" id="matchDone" hidden>
+        <div class="done-stars" id="matchStars"></div>
+        <div class="done-btns" style="margin-bottom:0">
+          <button class="playbtn listen-big" id="matchAgain">▶ Play again</button>
+          <button class="playbtn listen-big" id="matchNextGroup" style="background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);outline-color:var(--gold-light);text-shadow:none"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="view" id="view-video">
+    <div class="sec-head"><span class="sec-badge">Video</span><h2>Watch the Story</h2></div>
+    <div class="card video-card">
+      <div class="video-frame">
+        <iframe id="storyVideo" src="https://www.youtube.com/embed/mzUU4AmmPg4?enablejsapi=1&amp;rel=0"
+          title="Journey to the West 11: Trouble in Heaven" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+    <div class="kind-final reveal-card">
+      <p>Nothing can hurt Wukong. His body is as <u class="g">hard</u> <span class="gloss tc">（堅硬的）</span> as a diamond.</p>
+      <button class="playbtn tri" data-audio="assets/audio/video-answer.mp3" aria-label="Listen">▶</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="view" id="view-quiz">
+    <div class="sec-head"><span class="sec-badge">Part B</span><h2>Quiz</h2></div>
+    <p class="instr">Multiple Choice Questions. Choose the best answer.</p>
+    <div id="mcqBox"></div>
+  </section>
+
+  <!-- Listening -->
+  <section class="view" id="view-watch">
+    <div class="sec-head"><span class="sec-badge">Part C</span><h2>Listening &amp; Shadowing</h2></div>
+    <div class="speed-bar" role="group" aria-label="Listening speed">
+      <span class="speed-label">Speed</span>
+      <button type="button" class="speed-btn" data-rate="0.5" aria-pressed="false">0.5x</button>
+      <button type="button" class="speed-btn active" data-rate="0.75" aria-pressed="true">0.75x</button>
+      <button type="button" class="speed-btn" data-rate="1" aria-pressed="false">1x</button>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div id="watchLines"></div>
+    </div>
+    <div class="card shadow-card" id="shadowCard">
+      <div class="shadow-head">
+        <h3>Shadowing</h3>
+        <span class="shadow-progress" id="shadowProgress">0 / 5</span>
+        <div class="shadow-btns">
+          <button class="playbtn" id="shadowPlayAll" type="button" disabled>▶ Play all</button>
+          <button class="playbtn" id="shadowStop" type="button" hidden>■ Stop</button>
+        </div>
+      </div>
+      <div id="shadowLines" hidden></div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="view" id="view-story">
+    <div class="sec-head"><span class="sec-badge">Story</span><h2>Chapter <span class="num">11</span>: Trouble in Heaven</h2></div>
+    <div class="story-tools"><span>Full Translation</span><button class="switch" id="transToggle" role="switch" aria-checked="false" aria-label="Full Translation"><span class="knob"></span></button></div>
+    <div class="card" id="storyBody">
+      <div class="para"><div class="para-main"><p class="para-en">Erlang quickly tied up Wukong and brought him up to Heaven.</p><p class="para-zh tc">二郎神很快把悟空綁起來，帶他上天庭。</p></div><button class="playbtn tri" data-audio="assets/audio/story-01.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘I want Sun Wukong <u class="g">destroyed</u> <span class="gloss tc">（消滅）</span>,’ said the Jade Emperor.</p><p class="para-zh tc">玉皇大帝說：「我要孫悟空被消滅。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-02.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Soldiers tied Wukong to a <u class="g">pillar</u> <span class="gloss tc">（柱子）</span> in a <u class="g">courtyard</u> <span class="gloss tc">（庭院）</span>. They <u class="g">struck</u> <span class="gloss tc">（砍擊）</span> him with swords. But his body was as hard as a <u class="g corew">diamond</u> <span class="gloss tc">（鑽石）</span>. The swords <u class="g corew">shattered</u> <span class="gloss tc">（碎裂）</span>.</p><p class="para-zh tc">士兵把悟空綁在庭院裡的一根柱子上，用劍砍他。可是他的身體像鑽石一樣堅硬，劍全都碎裂了。</p></div><button class="playbtn tri" data-audio="assets/audio/story-03.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Wukong laughed. ‘Your swords can’t hurt me!’</p><p class="para-zh tc">悟空大笑：「你們的劍傷不了我！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-04.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">The Jade Emperor turned to a <u class="g">messenger</u> <span class="gloss tc">（信使）</span>. ‘Bring in the fire gods.’</p><p class="para-zh tc">玉皇大帝轉向一名信使：「把火神叫進來。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-05.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Several fire gods entered the courtyard and threw balls of <u class="g corew">flame</u> <span class="gloss tc">（火焰）</span> at Wukong. The courtyard filled with smoke. But when the smoke <u class="g">cleared</u> <span class="gloss tc">（散去）</span>, not one hair on Wukong’s body was burned.</p><p class="para-zh tc">幾位火神走進庭院，把火球扔向悟空。庭院裡滿是煙。可是煙散去後，悟空身上連一根毛也沒有燒掉。</p></div><button class="playbtn tri" data-audio="assets/audio/story-06.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Thank you!’ Wukong laughed. ‘I was feeling a little cold!’</p><p class="para-zh tc">「謝謝！」悟空笑著說，「我正覺得有點冷呢！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-07.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘<u class="g">Gather</u> <span class="gloss tc">（召集）</span> the thunder gods,’ said the Jade Emperor.</p><p class="para-zh tc">玉皇大帝說：「把雷神召集來。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-08.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Several thunder gods entered the courtyard.</p><p class="para-zh tc">幾位雷神走進庭院。</p></div><button class="playbtn tri" data-audio="assets/audio/story-09.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">The Jade Emperor smiled as <u class="g corew">lightning</u> <span class="gloss tc">（閃電）</span> bolts shot toward Wukong. But even the lightning couldn’t <u class="g">harm</u> <span class="gloss tc">（傷害）</span> the monkey.</p><p class="para-zh tc">玉皇大帝微笑著，看著閃電劈向悟空。可是連閃電也傷害不了這隻猴子。</p></div><button class="playbtn tri" data-audio="assets/audio/story-10.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘That <u class="g">tickled</u> <span class="gloss tc">（癢癢的）</span>!’ said Wukong with a smile.</p><p class="para-zh tc">悟空笑著說：「好癢啊！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-11.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">The Jade Emperor shook his head. ‘It seems that Wukong can’t be destroyed.’</p><p class="para-zh tc">玉皇大帝搖搖頭：「看來悟空是消滅不了的。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-12.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘That’s because he ate all the peaches,’ said Laozi. ‘Just one peach would make someone live <u class="g">forever</u> <span class="gloss tc">（永遠）</span>. He ate every peach in the garden!’</p><p class="para-zh tc">太上老君說：「那是因為他吃光了所有桃子。只吃一個桃子就能讓人長生不老，他把園子裡的每一個桃子都吃光了！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-13.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">The emperor <u class="g">frowned</u> <span class="gloss tc">（皺起眉頭）</span>. ‘Then how will we <u class="g">get rid of</u> <span class="gloss tc">（除掉）</span> him?’</p><p class="para-zh tc">玉皇大帝皺起眉頭：「那我們怎樣才能除掉他？」</p></div><button class="playbtn tri" data-audio="assets/audio/story-14.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘I have an idea,’ said Laozi. ‘I’ll put him in the large pot I use for making <u class="g corew">potions</u> <span class="gloss tc">（藥水 / 丹藥）</span>. Maybe we can burn him up slowly.’</p><p class="para-zh tc">太上老君說：「我有一個主意。我把他放進我用來煉丹藥的大爐子裡，也許可以慢慢把他燒掉。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-15.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Perfect,’ said the Jade Emperor.</p><p class="para-zh tc">玉皇大帝說：「太好了。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-16.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Soldiers brought Wukong to a room in Laozi’s <u class="g">palace</u> <span class="gloss tc">（宮殿）</span>. A large pot sat in the middle of the room. Laozi put Wukong into the pot and then closed the <u class="g">lid</u> <span class="gloss tc">（蓋子）</span>.</p><p class="para-zh tc">士兵把悟空帶到太上老君宮殿裡的一個房間。房間中央放著一個大爐子。太上老君把悟空放進爐子裡，然後蓋上蓋子。</p></div><button class="playbtn tri" data-audio="assets/audio/story-17.mp3" aria-label="Listen">▶</button></div>
+      <figure class="story-fig"><img src="assets/story/laozi-fire.jpg" alt="Laozi tending the fire under the great pot"><figcaption><span class="cap-en">Laozi tending the fire under the great pot</span><span class="cap-zh tc">太上老君守著煉丹爐生火</span></figcaption></figure>
+      <div class="para"><div class="para-main"><p class="para-en">Laozi started a fire under the pot. Day and night he <u class="g">tended</u> <span class="gloss tc">（守著）</span> the fire. He kept it burning for 49 days.</p><p class="para-zh tc">太上老君在爐子下生起火，日夜守著火，讓火一直燒了四十九天。</p></div><button class="playbtn tri" data-audio="assets/audio/story-18.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Wukong must have been destroyed by now,’ thought Laozi.</p><p class="para-zh tc">太上老君想：「悟空現在一定已經被消滅了。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-19.mp3" aria-label="Listen">▶</button></div>
+      <figure class="story-fig"><img src="assets/story/wukong-leap.jpg" alt="Wukong leaping out of the overturned pot"><figcaption><span class="cap-en">Wukong leaping out of the overturned pot</span><span class="cap-zh tc">悟空從煉丹爐跳出來</span></figcaption></figure>
+      <div class="para"><div class="para-main"><p class="para-en">He slowly took the lid off the pot. Smoke <u class="g">poured</u> <span class="gloss tc">（湧出）</span> from the opening, and Wukong <u class="g">leaped</u> <span class="gloss tc">（跳）</span> out! The pot fell over. Burning pieces of <u class="g">coal</u> <span class="gloss tc">（煤炭）</span> flew everywhere. Wukong’s eyes were red, and he was <u class="g">coughing</u> <span class="gloss tc">（咳嗽）</span>.</p><p class="para-zh tc">他慢慢打開爐蓋。煙從爐口湧出來，悟空跳了出來！爐子倒了，燃燒的煤炭飛得到處都是。悟空的眼睛紅紅的，不停咳嗽。</p></div><button class="playbtn tri" data-audio="assets/audio/story-20.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘That smoke was <u class="g">horrible</u> <span class="gloss tc">（難受極了）</span>!’ he cried. He pushed Laozi, <u class="g">knocking</u> <span class="gloss tc">（撞倒）</span> the <u class="g">sage</u> <span class="gloss tc">（聖人）</span> onto his back. Wukong pulled out his <u class="g">iron bar</u> <span class="gloss tc">（鐵棒）</span> and <u class="g corew">smashed</u> <span class="gloss tc">（砸碎）</span> everything in the room.</p><p class="para-zh tc">他大喊：「那煙太難受了！」他推了太上老君一把，把這位聖人推倒在地。悟空拔出鐵棒，砸碎了房間裡的所有東西。</p></div><button class="playbtn tri" data-audio="assets/audio/story-21.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Somebody, stop him!’ cried Laozi.</p><p class="para-zh tc">太上老君喊道：「來人，快阻止他！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-22.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Wukong ran out of Laozi’s palace. Gods and <u class="g">spirits</u> <span class="gloss tc">（神靈）</span> <u class="g">fled</u> <span class="gloss tc">（逃走）</span> as Wukong smashed everything in his <u class="g">path</u> <span class="gloss tc">（路上）</span>.</p><p class="para-zh tc">悟空跑出太上老君的宮殿。神仙們紛紛逃走，悟空把沿途的一切都砸碎了。</p></div><button class="playbtn tri" data-audio="assets/audio/story-23.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Laozi ran into the Cloud Palace.</p><p class="para-zh tc">太上老君跑進凌霄寶殿。</p></div><button class="playbtn tri" data-audio="assets/audio/story-24.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Your <u class="g">Majesty</u> <span class="gloss tc">（陛下）</span>, Wukong is causing trouble all over Heaven!’ he said.</p><p class="para-zh tc">他說：「陛下，悟空在天庭到處搗亂！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-25.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘What!’ cried the emperor. ‘He’s alive?’</p><p class="para-zh tc">玉皇大帝喊道：「什麼！他還活著？」</p></div><button class="playbtn tri" data-audio="assets/audio/story-26.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘Yes,’ said Laozi. ‘I took the lid off the pot because I thought he was burned up. But the fire didn’t hurt him at all.’</p><p class="para-zh tc">太上老君說：「是的。我以為他已經燒掉了，所以打開了爐蓋。可是火根本沒有傷到他。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-27.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘This is an <u class="g corew">outrage</u> <span class="gloss tc">（太不像話了）</span>!’ said the Jade Emperor. ‘What are we going to do with that monkey?’ The emperor thought for a moment.</p><p class="para-zh tc">玉皇大帝說：「這太不像話了！我們該怎麼處置那隻猴子？」他想了一會兒。</p></div><button class="playbtn tri" data-audio="assets/audio/story-28.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘We must ask Buddha for help,’ he said. He turned to a messenger. ‘Go to the <u class="g">Western Paradise</u> <span class="gloss tc">（西天）</span> quickly. See if Buddha can come to help us.’</p><p class="para-zh tc">他說：「我們必須請佛祖幫忙。」他轉向一名信使：「快去西天，看看佛祖能不能來幫我們。」</p></div><button class="playbtn tri" data-audio="assets/audio/story-29.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Flying as fast as he could, the messenger <u class="g">headed</u> <span class="gloss tc">（前往）</span> toward the Western Paradise.</p><p class="para-zh tc">信使以最快的速度飛向西天。</p></div><button class="playbtn tri" data-audio="assets/audio/story-30.mp3" aria-label="Listen">▶</button></div>
+      <p class="story-sep" aria-hidden="true">* * *</p>
+      <div class="para"><div class="para-main"><p class="para-en">Everybody hid <u class="g">indoors</u> <span class="gloss tc">（屋裡）</span> as Wukong ran through Heaven. Using his iron bar, he smashed doors and windows and knocked over <u class="g">statues</u> <span class="gloss tc">（雕像）</span>.</p><p class="para-zh tc">悟空在天庭裡到處亂跑，每個人都躲進屋裡。他用鐵棒砸碎門窗，推倒雕像。</p></div><button class="playbtn tri" data-audio="assets/audio/story-31.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Suddenly he stopped. Before him was a <u class="g">huge</u> <span class="gloss tc">（巨大的）</span> <u class="g corew">figure</u> <span class="gloss tc">（身影）</span>, <u class="g corew">glowing</u> <span class="gloss tc">（發光）</span> with golden light.</p><p class="para-zh tc">他突然停下來。在他面前有一個巨大的身影，散發著金色的光芒。</p></div><button class="playbtn tri" data-audio="assets/audio/story-32.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘What do you want?’ asked Wukong.</p><p class="para-zh tc">悟空問：「你想做什麼？」</p></div><button class="playbtn tri" data-audio="assets/audio/story-33.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">‘I am Buddha,’ said the figure. ‘Who are you, and why are you causing all this trouble?’</p><p class="para-zh tc">那個身影說：「我是佛祖。你是誰？為什麼在這裡搗亂？」</p></div><button class="playbtn tri" data-audio="assets/audio/story-34.mp3" aria-label="Listen">▶</button></div>
+      <div class="para"><div class="para-main"><p class="para-en">Wukong smiled. ‘I am Sun Wukong, king of the Fruit and Flower Mountain. I should be the king of Heaven too! I’m going to the Cloud Palace to tell the Jade Emperor to leave. If he doesn’t, I’ll never stop causing trouble!’</p><p class="para-zh tc">悟空微笑著說：「我是孫悟空，花果山的猴王。我也應該成為天庭之王！我要去凌霄寶殿，叫玉皇大帝離開。如果他不離開，我就永遠不停搗亂！」</p></div><button class="playbtn tri" data-audio="assets/audio/story-35.mp3" aria-label="Listen">▶</button></div>
+    </div>
+  </section>
+
+  <!-- Sentences -->
+  <section class="view" id="view-sent">
+    <div class="sec-head"><span class="sec-badge">Part D</span><h2>Sentence Practice</h2></div>
+    <div id="sentBox"></div>
+    <h3 class="scene-title">Which sentence?</h3>
+    <div id="sceneBox"></div>
+  </section>
+
+  <!-- Moral Lesson -->
+  <section class="view" id="view-parte">
+    <div class="sec-head"><span class="sec-badge">Moral Lesson</span><h2>Be Humble and Grateful <span class="tc">謙虛感恩</span></h2></div>
+    <div class="card">
+      <div class="moral-row"><img src="assets/speak/parte.jpg" alt="Wukong hugging a pile of peaches and gold coins"><div class="moral-main"><p class="moral-en">Wukong was too <u class="g">proud</u> <span class="gloss tc">（驕傲）</span> and <u class="g">greedy</u> <span class="gloss tc">（貪心）</span>. He wanted more and more.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-1.mp3" aria-label="Listen">▶</button></div>
+      <div class="moral-row"><img src="assets/scene11.jpg" alt="Wukong leaping out of Laozi’s large pot and causing trouble"><div class="moral-main"><p class="moral-en">He made <u class="g">trouble</u> <span class="gloss tc">（麻煩）</span> for others. He hurt others’ <u class="g">feelings</u> <span class="gloss tc">（感受）</span>.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-2.mp3" aria-label="Listen">▶</button></div>
+      <div class="moral-row"><img src="assets/sent/hid.jpg" alt="The Jade Emperor and two gods hiding full-body behind pillars and curtains indoors"><div class="moral-main"><p class="moral-en">Proud and greedy people may <u class="g">lose</u> <span class="gloss tc">（失去）</span> their friends.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-3.mp3" aria-label="Listen">▶</button></div>
+      <div class="moral-row" style="margin-bottom:0"><img src="assets/sent/life-help.jpg" alt="A classmate helping to carry a stack of books"><div class="moral-main"><p class="moral-en">We should be <u class="g">humble</u> <span class="gloss tc">（謙虛）</span> and <u class="g">grateful</u> <span class="gloss tc">（感恩）</span>. <u class="g">Share</u> <span class="gloss tc">（分享）</span> with others. Say thank you.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-4.mp3" aria-label="Listen">▶</button></div>
+    </div>
+    <div class="life-grid">
+      <div class="life-card"><img src="assets/parte/share-toys.jpg" alt="Children happily sharing toy blocks and a toy car"><p class="life-sent">Share your toys.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-1.mp3" aria-label="Listen">▶</button></div>
+      <div class="life-card"><img src="assets/parte/show-off.jpg" alt="A boy showing off a gold trophy while classmates look sad"><p class="life-sent">Do not <u class="g">show off</u> <span class="gloss tc">（炫耀）</span>.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-2.mp3" aria-label="Listen">▶</button></div>
+      <div class="life-card"><img src="assets/parte/thank-you.jpg" alt="A girl thanking a classmate who helped her with her books"><p class="life-sent">Say thank you.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-3.mp3" aria-label="Listen">▶</button></div>
+    </div>
+    <div class="card ecard" style="margin-top:0">
+      <div class="etop">
+        <img class="eimg" src="assets/speak/e2.jpg" alt="Wukong pointing proudly at the Heaven palace">
+        <div class="emain">
+          <span class="qnum">Moral Lesson</span>
+          <p class="eq">Wukong was too proud and greedy.<br>What do you think?</p>
+          <button class="playbtn tri" data-audio="assets/audio/parte-q-think.mp3" aria-label="Listen">▶</button>
+          <div class="starter-row" id="eStarters">
+            <button class="chip estarter" type="button" data-s="I think we should be ">I think we should be ...</button>
+            <button class="chip estarter" type="button" data-s="Proud and greedy people may ">Proud and greedy people may ...</button>
+          </div>
+          <div class="word-bank" id="eBank">
+            <button class="chip echip" type="button" data-w="humble">humble <span class="gloss tc">（謙虛）</span></button>
+            <button class="chip echip" type="button" data-w="kind">kind</button>
+            <button class="chip echip" type="button" data-w="share with others">share with others</button>
+            <button class="chip echip" type="button" data-w="help others">help others</button>
+            <button class="chip echip" type="button" data-w="grateful">grateful</button>
+            <button class="chip echip" type="button" data-w="polite">polite</button>
+            <button class="chip echip" type="button" data-w="honest">honest</button>
+            <button class="chip echip" type="button" data-w="listen to others">listen to others</button>
+            <button class="chip echip" type="button" data-w="say thank you">say thank you</button>
+            <button class="chip echip" type="button" data-w="lose their friends">lose their friends</button>
+            <button class="chip echip" type="button" data-w="make trouble">make trouble</button>
+            <button class="chip echip" type="button" data-w="hurt others">hurt others</button>
+            <button class="chip echip" type="button" data-w="make others sad">make others sad</button>
+            <button class="chip echip" type="button" data-w="get into trouble">get into trouble</button>
+          </div>
+          <div class="answer-line">
+            <textarea class="answer-input e-input" id="eInput" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></textarea>
+          </div>
+          <div class="answer-actions">
+            <button class="playbtn" id="showSamplesBtn" type="button">Show sample answers</button>
+          </div>
+          <div class="model-answer" id="eSamples" hidden>
+            <div class="sample-list">
+              <p>I think we should be <strong>humble</strong> and <strong>kind</strong>.</p>
+              <p>I think we should <strong>share with others</strong>.</p>
+              <p>Proud and greedy people may <strong>lose their friends</strong>.</p>
+            </div>
+            <button class="playbtn tri" data-audio="assets/audio/parte-samples.mp3" aria-label="Listen">▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kind-final reveal-card">
+      <p>Wukong was proud and greedy. We should be humble and kind.</p>
+      <button class="playbtn tri" data-audio="assets/audio/moral-closing.mp3" aria-label="Listen">▶</button>
+    </div>
+    <div class="homework-card">
+      <p><strong>Homework:</strong> Search “Journey to the West Ep. 11” on YouTube or Bilibili. Watch it and read aloud several times at home.</p>
+      <button class="playbtn tri" data-audio="assets/audio/homework.mp3" aria-label="Listen">▶</button>
+    </div>
+  </section>
+</div>
+
+<script>
+var player = new Audio();
+var queue = [];
+/* Listening speed (Part C only): 0.5x / 0.75x / 1x, default 0.75x.
+   Every other part always plays at 1x. */
+var listenRate = 0.75;
+var desiredRate = 1;
+var listeningNow = false;
+function setRate(rate){
+  desiredRate = rate;
+  player.defaultPlaybackRate = rate;
+  player.playbackRate = rate;
+  player.preservesPitch = true;
+  player.mozPreservesPitch = true;
+  player.webkitPreservesPitch = true;
+}
+/* some browsers reset the rate when a new file loads — put it back */
+['loadedmetadata','playing'].forEach(function(ev){
+  player.addEventListener(ev, function(){
+    if(player.playbackRate !== desiredRate) player.playbackRate = desiredRate;
+  });
+});
+function playOne(src, onEnd, rate){
+  queue = [];
+  listeningNow = (rate != null);
+  player.onended = function(){ listeningNow = false; if(onEnd) onEnd(); };
+  player.src = src;
+  setRate(listeningNow ? rate : 1);
+  var p = player.play();
+  if(p && p.catch) p.catch(function(){});
+}
+function playSeq(list, onEach, onDone, rate){
+  queue = list.slice();
+  listeningNow = (rate != null);
+  function next(){
+    if(!queue.length){ listeningNow = false; if(onDone) onDone(); return; }
+    var item = queue.shift();
+    if(onEach) onEach(item);
+    player.onended = next;
+    player.src = item.src || item;
+    setRate(listeningNow ? listenRate : 1);
+    var p = player.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+  next();
+}
+function stopAudio(){ queue = []; listeningNow = false; player.pause(); player.onended = null; }
+document.querySelectorAll('.speed-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    listenRate = parseFloat(btn.getAttribute('data-rate'));
+    document.querySelectorAll('.speed-btn').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    /* switching mid-playback takes effect at once */
+    if(listeningNow) setRate(listenRate);
+  });
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-audio]');
+  if(b) playOne(b.getAttribute('data-audio'));
+});
+
+/* tabs */
+var tabs = document.querySelectorAll('#tabs button');
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    stopAudio();
+    if(window.resetShadow) resetShadow();
+    if(t.getAttribute('data-view') !== 'video'){
+      var vid = document.getElementById('storyVideo');
+      if(vid && vid.contentWindow) vid.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+    }
+    tabs.forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    document.querySelectorAll('section.view').forEach(function(v){ v.classList.remove('on'); });
+    document.getElementById('view-' + t.getAttribute('data-view')).classList.add('on');
+    window.scrollTo(0,0);
+    if(t.getAttribute('data-view') === 'game') enterGame(); else leaveGame();
+  });
+});
+
+/* warm-up vote */
+document.querySelectorAll('.vote').forEach(function(v){
+  v.addEventListener('click', function(){
+    document.querySelectorAll('.vote').forEach(function(x){ x.classList.remove('sel'); });
+    v.classList.add('sel','pop');
+    var word = v.getAttribute('data-word').toLowerCase();
+    var blank = document.getElementById('predictBlank');
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.classList.remove('pop');
+    void blank.offsetWidth;
+    blank.classList.add('pop');
+    var pp = document.getElementById('predictPlay');
+    pp.setAttribute('data-audio', 'assets/audio/warm-predict-' + word + '.mp3');
+    pp.disabled = false;
+    playOne(pp.getAttribute('data-audio'));
+  });
+});
+
+/* vocabulary: 10 words, original order */
+var VOCAB = [
+  {w:'shatter', syl:['shat', 'ter'], ipa:'/ˈʃætər/', zh:'碎裂', img:'assets/guess-swords.webp', alt:'A sword shattered into pieces', word:'assets/audio/vocab-1.mp3', ex:'The swords shattered.', exAudio:'assets/audio/ex-shatter.mp3'},
+  {w:'outrage', syl:['out', 'rage'], ipa:'/ˈaʊtreɪdʒ/', zh:'暴行 / 憤怒', img:'assets/vocab/ch11-2.jpg', alt:'The Jade Emperor standing with arms crossed, looking annoyed and worried', word:'assets/audio/vocab-2.mp3', ex:'The Jade Emperor was filled with outrage.', exAudio:'assets/audio/ex-outrage.mp3'},
+  {w:'diamond', syl:['di', 'a', 'mond'], ipa:'/ˈdaɪəmənd/', zh:'鑽石', img:'assets/vocab/ch11-3.jpg', alt:'A big sparkling diamond on a cushion', word:'assets/audio/vocab-3.mp3', ex:'His body was as hard as a diamond.', exAudio:'assets/audio/ex-diamond.mp3'},
+  {w:'figure', syl:['fig', 'ure'], ipa:'/ˈfɪɡjər/', zh:'身影 / 人物', img:'assets/vocab/ch11-4.jpg', alt:'A huge glowing golden Buddha figure, with small Wukong looking up', word:'assets/audio/vocab-4.mp3', ex:'A tall figure stood in the courtyard.', exAudio:'assets/audio/ex-figure.mp3'},
+  {w:'flame', syl:['flame'], ipa:'/fleɪm/', zh:'火焰', img:'assets/vocab/ch11-5.jpg', alt:'A ball of flame', word:'assets/audio/vocab-5.mp3', ex:'They threw balls of flame at Wukong.', exAudio:'assets/audio/ex-flame.mp3'},
+  {w:'glow', syl:['glow'], ipa:'/ɡloʊ/', zh:'發光', img:'assets/vocab/ch11-6.jpg', alt:'Wukong smiling with golden glowing eyes', word:'assets/audio/vocab-6.mp3', ex:'His eyes glowed red like fire.', exAudio:'assets/audio/ex-glow.mp3'},
+  {w:'lightning', syl:['light', 'ning'], ipa:'/ˈlaɪtnɪŋ/', zh:'閃電', img:'assets/vocab/ch11-7.jpg', alt:'Yellow lightning bolts under soft clouds', word:'assets/audio/vocab-7.mp3', ex:'Lightning bolts shot toward Wukong.', exAudio:'assets/audio/ex-lightning.mp3'},
+  {w:'temple', syl:['tem', 'ple'], ipa:'/ˈtɛmpəl/', zh:'寺廟', img:'assets/vocab/ch11-8.jpg', alt:'A Chinese temple with a curved tiled roof', word:'assets/audio/vocab-8.mp3', ex:'Buddha sat in a quiet temple.', exAudio:'assets/audio/ex-temple.mp3'},
+  {w:'potion', syl:['po', 'tion'], ipa:'/ˈpoʊʃən/', zh:'藥水 / 丹藥', img:'assets/vocab/ch11-9.jpg', alt:'A large pot of bubbling potion', word:'assets/audio/vocab-9.mp3', ex:'Laozi used the pot for making potions.', exAudio:'assets/audio/ex-potion.mp3'},
+  {w:'smash', syl:['smash'], ipa:'/smæʃ/', zh:'砸碎', img:'assets/vocab/ch11-10.jpg', alt:'Wukong smashing a table with his golden staff', word:'assets/audio/vocab-10.mp3', ex:'He smashed everything in the room.', exAudio:'assets/audio/ex-smash.mp3'}
+];
+document.getElementById('vocabGrid').innerHTML = VOCAB.map(function(v){
+  return '<div class="vcard"><div class="art"><img src="'+v.img+'" alt="'+v.alt+'"></div><div class="vbody">'
+    + '<div class="vword-row"><span class="vword2">'+v.syl.map(function(part){ return '<span class="syl">'+part+'</span>'; }).join('')+'</span><button class="playbtn tri vplay" data-audio="'+v.word+'" aria-label="Listen: '+v.w+'">▶</button></div>'
+    + '<div class="vipa">'+v.ipa+'</div><div class="vzh tc">'+v.zh+'</div>'
+    + '<p class="vex">‘'+v.ex+'’</p>'
+    + '<button class="playbtn tri" data-audio="'+v.exAudio+'" aria-label="Listen">▶</button>'
+    + '</div></div>';
+}).join('');
+
+/* vocab game: listen and choose the picture, 2 rounds of 5 */
+var game = {round:1, order:[], idx:0, score:0, tries:0, locked:false,
+            started:false, finished:false, results:[], current:null, timer:null};
+function shuffle(list){
+  var a = list.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function roundWords(r){ return VOCAB.slice((r - 1) * 5, r * 5); }
+function gameDotsRender(){
+  var html = '';
+  for(var i = 0; i < 5; i++){
+    var cls = 'gdot';
+    if(i < game.results.length) cls += game.results[i] ? ' done' : ' missed';
+    else if(!game.finished && i === game.idx) cls += ' now';
+    html += '<span class="'+cls+'"></span>';
+  }
+  document.getElementById('gameDots').innerHTML = html;
+  document.getElementById('gameScore').textContent = '★ ' + game.score + ' / 5';
+}
+function clearGameTimer(){
+  if(game.timer){ clearTimeout(game.timer); game.timer = null; }
+}
+function leaveGame(){ clearGameTimer(); }
+function enterGame(){
+  if(!game.started){ startRound(1); return; }
+  if(!game.finished && game.locked && !game.timer){
+    game.timer = setTimeout(nextQuestion, 2200);
+  } else if(!game.finished && !game.locked && game.current){
+    var word = game.current;
+    setTimeout(function(){ playOne(word.word); }, 350);
+  }
+}
+function startRound(r){
+  clearGameTimer(); stopAudio();
+  game.round = r; game.order = shuffle(roundWords(r));
+  game.idx = 0; game.score = 0; game.results = [];
+  game.started = true; game.finished = false;
+  document.querySelectorAll('.roundbtn').forEach(function(b){
+    b.classList.toggle('active', +b.getAttribute('data-round') === r);
+  });
+  document.getElementById('gameDone').hidden = true;
+  document.getElementById('gamePlay').style.display = '';
+  renderQuestion(true);
+}
+function renderQuestion(autoplay){
+  clearGameTimer();
+  game.tries = 0; game.locked = false;
+  game.current = game.order[game.idx];
+  var pool = roundWords(game.round).filter(function(v){ return v.w !== game.current.w; });
+  var opts = shuffle([game.current].concat(shuffle(pool).slice(0, 3)));
+  document.getElementById('gameOpts').innerHTML = opts.map(function(v, i){
+    return '<button class="gopt" data-w="'+v.w+'" aria-label="Picture '+'ABCD'[i]+'">'
+      + '<img src="'+v.img+'" alt="">'
+      + '<span class="gletter" aria-hidden="true">'+'ABCD'[i]+'</span></button>';
+  }).join('');
+  document.querySelectorAll('.gopt').forEach(function(btn){
+    btn.addEventListener('click', function(){ choosePicture(btn); });
+  });
+  document.getElementById('gameFeedback').innerHTML = '';
+  gameDotsRender();
+  if(autoplay){
+    var word = game.current;
+    game.timer = setTimeout(function(){ game.timer = null; playOne(word.word); }, 450);
+  }
+}
+function starBurst(btn){
+  var dirs = [[-110,-80],[0,-130],[110,-80],[-140,10],[140,10],[-80,90],[80,90],[0,120]];
+  dirs.forEach(function(d, i){
+    var s = document.createElement('span');
+    s.className = 'gstar'; s.textContent = '★';
+    s.style.setProperty('--dx', d[0] + 'px');
+    s.style.setProperty('--dy', d[1] + 'px');
+    s.style.animationDelay = (i * 45) + 'ms';
+    btn.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 1400);
+  });
+}
+function showAnswer(revealed){
+  var v = game.current;
+  document.getElementById('gameFeedback').innerHTML =
+    '<div class="gword">' + (revealed ? '' : '✓ ') + v.w + '</div>'
+    + '<div class="gipa">' + v.ipa + '</div>'
+    + '<div class="gzh tc">' + v.zh + '</div>'
+    + '<button class="playbtn gnext" id="gameNext">Next ▶</button>';
+  document.getElementById('gameNext').addEventListener('click', function(){
+    clearGameTimer(); nextQuestion();
+  });
+  playOne(v.word);
+  game.timer = setTimeout(nextQuestion, revealed ? 5000 : 4200);
+}
+function choosePicture(btn){
+  if(game.locked || btn.disabled) return;
+  var v = game.current;
+  if(btn.getAttribute('data-w') === v.w){
+    game.locked = true; game.score++; game.results.push(true);
+    btn.classList.add('right','bounce');
+    document.querySelectorAll('.gopt').forEach(function(b){
+      b.disabled = true;
+      if(b !== btn && !b.classList.contains('gone')) b.classList.add('dim');
+    });
+    starBurst(btn);
+    gameDotsRender();
+    showAnswer(false);
+  } else {
+    game.tries++;
+    btn.disabled = true;
+    btn.classList.add('shake');
+    setTimeout(function(){ btn.classList.remove('shake'); btn.classList.add('gone'); }, 380);
+    if(game.tries >= 2){
+      game.locked = true; game.results.push(false);
+      document.querySelectorAll('.gopt').forEach(function(b){
+        b.disabled = true;
+        if(b.getAttribute('data-w') === v.w) b.classList.add('right','bounce');
+        else if(b !== btn) b.classList.add('dim');
+      });
+      gameDotsRender();
+      showAnswer(true);
+    } else {
+      document.getElementById('gameFeedback').innerHTML = '<div class="gtry">Try again.</div>';
+      setTimeout(function(){ if(!game.locked) playOne(v.word); }, 550);
+    }
+  }
+}
+function nextQuestion(){
+  clearGameTimer();
+  game.idx++;
+  if(game.idx >= 5) finishRound();
+  else renderQuestion(true);
+}
+function finishRound(){
+  game.finished = true; game.locked = false;
+  gameDotsRender();
+  document.getElementById('gamePlay').style.display = 'none';
+  var stars = '';
+  for(var i = 0; i < 5; i++) stars += i < game.score ? '★' : '<span class="off">★</span>';
+  document.getElementById('doneStars').innerHTML = stars;
+  document.getElementById('doneScore').textContent =
+    'Round ' + game.round + ' — Score: ' + game.score + ' / 5';
+  document.getElementById('gameNextRound').textContent =
+    game.round === 1 ? '▶ Round 2' : '▶ Round 1';
+  var missed = {};
+  game.order.forEach(function(v, i){ if(!game.results[i]) missed[v.w] = true; });
+  document.getElementById('gameReview').innerHTML = roundWords(game.round).map(function(v){
+    return '<button class="review-card'+(missed[v.w] ? ' missed' : '')+'" data-audio="'+v.word+'">'
+      + '<img src="'+v.img+'" alt="'+v.alt+'">'
+      + '<span class="rword">'+v.w+'</span>'
+      + '<span class="rzh tc">'+v.zh+'</span></button>';
+  }).join('');
+  document.getElementById('gameDone').hidden = false;
+}
+document.querySelectorAll('.roundbtn').forEach(function(b){
+  b.addEventListener('click', function(){ startRound(+b.getAttribute('data-round')); });
+});
+document.getElementById('gameListen').addEventListener('click', function(){
+  if(game.current && !game.finished) playOne(game.current.word);
+});
+document.getElementById('gameAgain').addEventListener('click', function(){ startRound(game.round); });
+document.getElementById('gameNextRound').addEventListener('click', function(){
+  startRound(game.round === 1 ? 2 : 1);
+});
+
+/* match game: tap a word card, then tap its picture */
+var match = {group:1, matched:0, mistakes:0, selWord:null, selCard:null};
+function startMatch(g){
+  match.group = g; match.matched = 0; match.mistakes = 0;
+  match.selWord = null; match.selCard = null;
+  document.querySelectorAll('.mgroupbtn').forEach(function(b){
+    b.classList.toggle('active', +b.getAttribute('data-group') === g);
+  });
+  document.getElementById('matchScore').textContent = '★ 0 / 5';
+  document.getElementById('matchDone').hidden = true;
+  var words = roundWords(g);
+  var others = roundWords(g === 1 ? 2 : 1);
+  var chipWords = words.concat([others[Math.floor(Math.random() * others.length)]]);
+  document.getElementById('matchGrid').innerHTML = shuffle(words).map(function(v){
+    return '<button class="mcard" data-w="'+v.w+'" aria-label="Picture: '+v.zh+'">'
+      + '<span class="mart"><img src="'+v.img+'" alt="">'
+      + '<span class="mslot"></span></span>'
+      + '<span class="mzh tc">'+v.zh+'</span></button>';
+  }).join('');
+  document.getElementById('matchWords').innerHTML = shuffle(chipWords).map(function(v){
+    return '<button class="chip mword" data-w="'+v.w+'">'+v.w+'</button>';
+  }).join('');
+  document.querySelectorAll('.mword').forEach(function(chip){
+    chip.addEventListener('click', function(){ pickMatchWord(chip); });
+  });
+  document.querySelectorAll('.mcard').forEach(function(card){
+    card.addEventListener('click', function(){ pickMatchCard(card); });
+  });
+}
+function pickMatchWord(chip){
+  if(match.selCard){ tryMatch(chip, match.selCard); return; }
+  document.querySelectorAll('.mword').forEach(function(c){ c.classList.remove('sel'); });
+  match.selWord = chip; chip.classList.add('sel');
+  var v = VOCAB.filter(function(x){ return x.w === chip.getAttribute('data-w'); })[0];
+  if(v) playOne(v.word);
+}
+function pickMatchCard(card){
+  if(card.disabled) return;
+  if(match.selWord){ tryMatch(match.selWord, card); return; }
+  document.querySelectorAll('.mcard').forEach(function(c){ c.classList.remove('sel'); });
+  match.selCard = card; card.classList.add('sel');
+}
+function tryMatch(chip, card){
+  var w = chip.getAttribute('data-w');
+  if(w === card.getAttribute('data-w')){
+    var v = VOCAB.filter(function(x){ return x.w === w; })[0];
+    card.disabled = true;
+    card.classList.remove('sel'); card.classList.add('right','pop');
+    card.querySelector('.mslot').textContent = w;
+    chip.remove();
+    match.selWord = null; match.selCard = null;
+    match.matched++;
+    document.getElementById('matchScore').textContent = '★ ' + match.matched + ' / 5';
+    playOne(v.word);
+    if(match.matched >= 5){
+      var stars = Math.max(1, 5 - match.mistakes), html = '';
+      for(var i = 0; i < 5; i++) html += i < stars ? '★' : '<span class="off">★</span>';
+      document.getElementById('matchStars').innerHTML = html;
+      document.getElementById('matchNextGroup').textContent =
+        match.group === 1 ? '▶ Group 2' : '▶ Group 1';
+      document.getElementById('matchDone').hidden = false;
+    }
+  } else {
+    match.mistakes++;
+    chip.classList.add('shake'); card.classList.add('shake');
+    match.selWord = null; match.selCard = null;
+    setTimeout(function(){
+      chip.classList.remove('shake','sel');
+      card.classList.remove('shake','sel');
+    }, 420);
+  }
+}
+document.querySelectorAll('.mgroupbtn').forEach(function(b){
+  b.addEventListener('click', function(){ startMatch(+b.getAttribute('data-group')); });
+});
+document.getElementById('matchAgain').addEventListener('click', function(){ startMatch(match.group); });
+document.getElementById('matchNextGroup').addEventListener('click', function(){
+  startMatch(match.group === 1 ? 2 : 1);
+});
+startMatch(1);
+
+/* Part C lines */
+var LINES = [
+  {who:'Narrator', html:'Erlang quickly <u class="g">tied up</u> <span class="gloss tc">（綁住）</span> Wukong and brought him up to Heaven.'},
+  {who:'Jade Emperor', html:'‘I want Sun Wukong <u class="g">destroyed</u> <span class="gloss tc">（消滅）</span>,’ said the Jade Emperor.'},
+  {who:'Narrator', html:'Soldiers tied Wukong to a <u class="g">pillar</u> <span class="gloss tc">（柱子）</span> in a <u class="g">courtyard</u> <span class="gloss tc">（庭院）</span>.'},
+  {who:'Narrator', html:'They <u class="g">struck</u> <span class="gloss tc">（砍擊）</span> him with swords.'},
+  {who:'Narrator', html:'But his body was as hard as a diamond.', q:'Q1'},
+  {who:'Narrator', html:'The swords shattered.', q:'Q1'},
+  {who:'Wukong', html:'Wukong laughed. ‘Your swords can’t hurt me!’'},
+  {who:'Jade Emperor', html:'The Jade Emperor turned to a <u class="g">messenger</u> <span class="gloss tc">（信使）</span>. ‘Bring in the fire gods.’'},
+  {who:'Narrator', html:'Several fire gods entered the courtyard and threw balls of flame at Wukong.'},
+  {who:'Narrator', html:'The courtyard filled with smoke.'},
+  {who:'Narrator', html:'But when the smoke cleared, not one hair on Wukong’s body was burned.'},
+  {who:'Wukong', html:'‘Thank you!’ Wukong laughed. ‘I was feeling a little cold!’', q:'Q2', laugh:true},
+  {who:'Narrator', html:'Several thunder gods entered the courtyard.'},
+  {who:'Narrator', html:'The Jade Emperor smiled as lightning bolts shot toward Wukong.', q:'Q3'},
+  {who:'Narrator', html:'But even the lightning couldn’t <u class="g">harm</u> <span class="gloss tc">（傷害）</span> the monkey.'},
+  {who:'Laozi', html:'‘I have an idea,’ said Laozi. ‘I’ll put him in the large pot I use for making potions. Maybe we can burn him up slowly.’', q:'Q5'},
+  {who:'Narrator', html:'Soldiers brought Wukong to a room in Laozi’s palace.'},
+  {who:'Narrator', html:'A large pot sat in the middle of the room.'}
+];
+function lineAudio(i){ return LINES[i].audio || ('assets/audio/line-' + String(i+1).padStart(2,'0') + '.mp3'); }
+
+/* listening & shadowing (Part C): 5 blanks */
+var BLANKS = {
+  4:{n:1, ans:'diamond', pre:'But his body was as hard as a ', post:'.'},
+  5:{n:2, ans:'shattered', pre:'The swords ', post:'.'},
+  8:{n:3, ans:'flame', pre:'Several fire gods entered the courtyard and threw balls of ', post:' at Wukong.'},
+  13:{n:4, ans:'lightning', pre:'The Jade Emperor smiled as ', post:' bolts shot toward Wukong.'},
+  15:{n:5, ans:'potion', pre:'‘I have an idea,’ said Laozi. ‘I’ll put him in the large pot I use for making ', post:'s. Maybe we can burn him up slowly.’'}
+};
+var OPTIONS10 = ['flame','temple','diamond','smash','lightning','outrage','shattered','glow','potion','figure'];
+var LINE_IMG = {
+  5:{src:'assets/vocab/ch11-1.jpg', alt:'The swords shattered'},
+  8:{src:'assets/vocab/ch11-5.jpg', alt:'Balls of flame'},
+  13:{src:'assets/vocab/ch11-7.jpg', alt:'Lightning bolts'},
+  15:{src:'assets/vocab/ch11-9.jpg', alt:'Laozi’s large potion pot'}
+};
+document.getElementById('watchLines').innerHTML = LINES.map(function(l,i){
+  var b = BLANKS[i];
+  var html = l.html;
+  if(b){
+    var opts = OPTIONS10;
+    html = b.pre + '<span class="blank" data-ans="'+b.ans+'" data-i="'+i+'"><span class="bnum">'+b.n+'.</span></span>' + b.post
+      + '<span class="bopts">' + opts.map(function(w){ return '<button class="chip bopt" data-w="'+w+'">'+w+'</button>'; }).join('') + '</span>';
+  }
+  var img = LINE_IMG[i] ? '<img class="line-img" src="'+LINE_IMG[i].src+'" alt="'+LINE_IMG[i].alt+'">' : '';
+  return '<div class="sline" data-i="'+i+'"><button class="spk" aria-label="play">▶</button><span class="stext">'+html+'</span>' + img
+    + '</div>';
+}).join('');
+document.querySelectorAll('.sline').forEach(function(el){
+  el.addEventListener('click', function(e){
+    if(e.target.closest('.blank,.bopt')) return;
+    var i = +el.getAttribute('data-i');
+    playOne(lineAudio(i), null, listenRate);
+  });
+});
+
+/* shadowing: unlocked when all 5 blanks are done, then read line by line */
+document.getElementById('shadowLines').innerHTML = LINES.map(function(l,i){
+  var b = BLANKS[i];
+  var html = b ? (b.pre + '<strong>' + b.ans + '</strong>' + b.post) : l.html;
+  return '<div class="shadow-line" data-i="'+i+'"><span class="snum">'+(i+1)+'</span>'
+    + '<span class="stext">'+html+'</span>'
+    + '<button class="spk" aria-label="Listen">▶</button></div>';
+}).join('');
+function resetShadow(){
+  document.querySelectorAll('.shadow-line.playing').forEach(function(el){ el.classList.remove('playing'); });
+  document.getElementById('shadowStop').hidden = true;
+  document.getElementById('shadowPlayAll').hidden = false;
+}
+window.resetShadow = resetShadow;
+function markShadow(i){
+  document.querySelectorAll('.shadow-line').forEach(function(el){
+    el.classList.toggle('playing', +el.getAttribute('data-i') === i);
+  });
+  var cur = document.querySelector('.shadow-line.playing');
+  if(cur) cur.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+document.querySelectorAll('.shadow-line').forEach(function(el){
+  el.addEventListener('click', function(){
+    var i = +el.getAttribute('data-i');
+    resetShadow(); markShadow(i);
+    playOne(lineAudio(i), resetShadow, listenRate);
+  });
+});
+document.getElementById('shadowPlayAll').addEventListener('click', function(){
+  document.getElementById('shadowPlayAll').hidden = true;
+  document.getElementById('shadowStop').hidden = false;
+  var items = LINES.map(function(l,i){ return {src:lineAudio(i), i:i}; });
+  playSeq(items, function(item){ markShadow(item.i); }, resetShadow, listenRate);
+});
+document.getElementById('shadowStop').addEventListener('click', function(){
+  stopAudio(); resetShadow();
+});
+function updateShadowing(){
+  var done = document.querySelectorAll('#watchLines .blank[data-done]').length;
+  document.getElementById('shadowProgress').textContent = done + ' / 5';
+  if(done >= 5){
+    document.getElementById('shadowLines').hidden = false;
+    document.getElementById('shadowPlayAll').disabled = false;
+  }
+}
+
+/* quiz (Part B): 8 MCQs, simplified wording synced with worksheet, answers B C B B C C C B */
+var MCQ = [
+  {q:'What happened to the <u class="g">soldiers</u>’ <span class="gloss tc">（士兵）</span> <u class="g">swords</u> <span class="gloss tc">（寶劍）</span> when they <u class="g">hit</u> <span class="gloss tc">（砍）</span> Wukong?',
+   opts:['They cut his hair.','They shattered because his body was as hard as diamond.','They <u class="g">turned into</u> <span class="gloss tc">（變成）</span> <u class="g">gold sticks</u> <span class="gloss tc">（金棍）</span>.','They flew into the sky.'],
+   a:1, qaAudio:'assets/audio/quiz-qa-1.mp3', img:'assets/quiz/q1.jpg', alt:'Soldiers holding swords toward Wukong tied to a pillar', tag:'Q1'},
+  {q:'How did Wukong feel when the <u class="g">fire gods</u> <span class="gloss tc">（火神）</span> threw <u class="g">balls of flame</u> <span class="gloss tc">（火球）</span> at him?',
+   opts:['He was hurt and cried.','He <u class="g">fell asleep</u> <span class="gloss tc">（睡著）</span>.','He laughed and said he was a little cold.','He was scared and ran away.'],
+   a:2, qaAudio:'assets/audio/quiz-qa-2.mp3', img:'assets/quiz/q2.jpg', alt:'Fire gods throwing balls of flame at Wukong tied to a pillar', tag:'Q2'},
+  {q:'What did the <u class="g">thunder gods</u> <span class="gloss tc">（雷神）</span> <u class="g">shoot</u> <span class="gloss tc">（射）</span> at Wukong?',
+   opts:['Ice','Lightning bolts','Rain','<u class="g">Needles</u> <span class="gloss tc">（針）</span>'],
+   a:1, qaAudio:'assets/audio/quiz-qa-3.mp3', img:'assets/quiz/q3.jpg', alt:'Thunder gods with drums shooting lightning at Wukong tied to a pillar', tag:'Q3'},
+  {q:'Why could no one in Heaven hurt Wukong?',
+   opts:['He was wearing gold clothes.','He ate all the magic <u class="g">peaches</u> <span class="gloss tc">（桃子）</span>.','He <u class="g">hid</u> <span class="gloss tc">（躲）</span> behind a <u class="g">shield</u> <span class="gloss tc">（盾牌）</span>.','Erlang gave him a magic <u class="g">pill</u> <span class="gloss tc">（藥丸）</span>.'],
+   a:1, qaAudio:'assets/audio/quiz-qa-4.mp3', img:'assets/quiz/q4.jpg', alt:'Two soldiers looking puzzled at smiling Wukong', tag:'Q4'},
+  {q:'Where did Laozi put Wukong to burn him?',
+   opts:['In a deep <u class="g">well</u> <span class="gloss tc">（井）</span>','In a <u class="g">cave</u> <span class="gloss tc">（洞）</span>','In a <u class="g">large potion pot</u> <span class="gloss tc">（大煉丹爐）</span>','In an iron <u class="g">cage</u> <span class="gloss tc">（鐵籠）</span>'],
+   a:2, qaAudio:'assets/audio/quiz-qa-5.mp3', img:'assets/quiz/q5.jpg', alt:'Laozi thinking of an idea beside tied-up Wukong', tag:'Q5'},
+  {q:'How many days did the fire burn under the pot?',
+   opts:['7 days','30 days','49 days','100 days'],
+   a:2, qaAudio:'assets/audio/quiz-qa-6.mp3', img:'assets/quiz/q6.jpg', alt:'A large pot with flames underneath, the sun and the moon above', tag:'Q6'},
+  {q:'Who did the Jade Emperor ask for help?',
+   opts:['The <u class="g">Dragon King</u> <span class="gloss tc">（龍王）</span>','Erlang','<u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span>','The <u class="g">Moon Lady</u> <span class="gloss tc">（月亮仙子）</span>'],
+   a:2, qaAudio:'assets/audio/quiz-qa-7.mp3', img:'assets/quiz/q7.jpg', alt:'The worried Jade Emperor watching Wukong leap out of the broken pot', tag:'Q7'},
+  {q:'What did Wukong want to do when he saw <u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span>?',
+   opts:['Say sorry to the Jade Emperor','Tell the Jade Emperor to leave. He wanted to be the <u class="g">king</u> <span class="gloss tc">（國王）</span> of Heaven.','Go back to Flower-Fruit Mountain','Ask <u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span> for more peaches'],
+   a:1, qaAudio:'assets/audio/quiz-qa-8.mp3', img:'assets/quiz/q8.jpg', alt:'Wukong talking to Buddha in a temple courtyard', tag:'Q8'}
+];
+function plainText(html){
+  var t = html.replace(/<span class="gloss[^"]*">[^<]*<\/span>/g, '')
+              .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+              .replace(/\s+([.!?,])/g, '$1').trim();
+  return /[.!?]$/.test(t) ? t : t + '.';
+}
+document.getElementById('mcqBox').innerHTML = MCQ.map(function(m,qi){
+  return '<div class="card qcard" data-q="'+qi+'"><div class="qtop"><img class="qimg" src="'+m.img+'" alt="'+m.alt+'"><div class="qmain"><span class="qnum">'+m.tag+'</span><h3>'+m.q+'</h3></div></div><div class="opts">'
+    + m.opts.map(function(o,oi){ return '<button class="opt" data-o="'+oi+'"><span class="letter">'+'ABCD'[oi]+'</span><span>'+o+'</span></button>'; }).join('')
+    + '</div><div class="read-qa" hidden><div class="qa-text"><p class="qa-q">'+plainText(m.q)+'</p>'
+    + '<p class="qa-a">'+plainText(m.opts[m.a])+'</p></div>'
+    + '<button class="playbtn tri" data-audio="'+m.qaAudio+'" aria-label="Listen: question and answer">▶</button></div></div>';
+}).join('');
+function showReadQA(card, m){
+  var panel = card.querySelector('.read-qa');
+  panel.hidden = false;
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  playOne(m.qaAudio);
+}
+document.querySelectorAll('.qcard').forEach(function(card){
+  var qi = +card.getAttribute('data-q'), m = MCQ[qi], tries = 0, done = false;
+  card.querySelectorAll('.opt').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      if(done || opt.disabled) return;
+      var oi = +opt.getAttribute('data-o');
+      if(oi === m.a){
+        done = true; opt.classList.add('right','pop');
+        card.querySelectorAll('.opt').forEach(function(o){ o.disabled = true; });
+        showReadQA(card, m);
+      } else {
+        tries++; opt.classList.add('wrong','shake'); opt.disabled = true;
+        if(tries >= 2){
+          done = true;
+          var right = card.querySelectorAll('.opt')[m.a];
+          right.classList.add('right','pop');
+          card.querySelectorAll('.opt').forEach(function(o){ o.disabled = true; });
+          showReadQA(card, m);
+        }
+      }
+    });
+  });
+});
+
+/* Part C: 10 options under each blank; a filled word disappears from every blank's options */
+function removeWordEverywhere(w){
+  document.querySelectorAll('.sline .bopt[data-w="' + w + '"]').forEach(function(c){ c.remove(); });
+}
+document.querySelectorAll('.sline .bopt').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var line = chip.closest('.sline');
+    var blank = line.querySelector('.blank');
+    if(blank.dataset.done || blank.dataset.lock) return;
+    var w = chip.getAttribute('data-w'), ans = blank.getAttribute('data-ans');
+    var num = blank.querySelector('.bnum');
+    var numHtml = num ? num.outerHTML : '';
+    blank.innerHTML = numHtml + w;
+    if(w === ans){
+      blank.dataset.done = '1'; blank.classList.add('right','pop');
+      removeWordEverywhere(ans);
+      line.querySelector('.bopts').remove();
+      playOne(lineAudio(+blank.getAttribute('data-i')), null, listenRate);
+      updateShadowing();
+    } else {
+      blank.dataset.lock = '1';
+      blank.dataset.tries = (+(blank.dataset.tries||0)) + 1;
+      blank.classList.add('wrong','shake');
+      chip.classList.add('wrong','shake'); chip.disabled = true;
+      setTimeout(function(){
+        delete blank.dataset.lock;
+        blank.classList.remove('wrong','shake');
+        if(+blank.dataset.tries >= 2){
+          blank.innerHTML = numHtml + ans;
+          blank.dataset.done = '1'; blank.classList.add('right','pop');
+          removeWordEverywhere(ans);
+          line.querySelector('.bopts').remove();
+          playOne(lineAudio(+blank.getAttribute('data-i')), null, listenRate);
+          updateShadowing();
+        } else {
+          blank.innerHTML = numHtml;
+          chip.remove();
+        }
+      }, 650);
+    }
+  });
+});
+/* sentences (Part D): example + explanation + life translation */
+var SENT = [
+  {pattern:'What are we going to do with …?', patternZh:'我們該怎麼處置……？',
+   exHtml:'<span class="core">What are we going to do with</span> the monkey?', exAudio:'assets/audio/sent-3.mp3',
+   img:'assets/speak/e3.jpg', alt:'Laozi and the Jade Emperor looking puzzled beside smiling Wukong',
+   explain:'<span class="core">with</span> <span class="tc">後面加人或東西。</span>',
+   tryZh:'我們該怎麼處置這些舊玩具？',
+   tryImg:'assets/sent/try-toys.webp', tryAlt:'A teacher and two children looking at a box of old toys in the classroom',
+   words:['What','are','we','going','to','do','with','these','old','toys?'],
+   audio:'assets/audio/life-1.mp3'},
+  {pattern:'I should …', patternZh:'我應該……',
+   exHtml:'<span class="core">I should</span> be the ruler of Heaven.', exAudio:'assets/audio/sent-5.mp3',
+   img:'assets/speak/e2.jpg', alt:'Wukong pointing up at the Heaven palace',
+   explain:'<span class="tc">‘我應該……’</span> <span class="core">should</span> <span class="tc">後面加動詞。</span>',
+   tryZh:'我應該努力學習，也應該早點睡覺。',
+   tryImg:'assets/sent/try-study.webp', tryAlt:'A girl studying at her desk in the evening, with her bed beside her',
+   words:['I','should','study','hard','and','go','to','bed','early.'],
+   audio:'assets/audio/life-2.mp3'},
+  {pattern:'I want you to …', patternZh:'我想要你……',
+   exHtml:'<span class="core">I want you to</span> leave.', exAudio:'assets/audio/sent-6.mp3',
+   img:'assets/sent/leave.jpg', alt:'Wukong pointing at the open door while the Jade Emperor looks worried',
+   explain:'<span class="tc">‘我想要你……’</span> <span class="core">to</span> <span class="tc">後面加動詞。</span>',
+   tryZh:'我想要你成為一個快樂的人。',
+   tryImg:'assets/sent/try-honest.webp', tryAlt:'A mother talking gently to her son, who nods with his hand on his heart',
+   words:['I','want','you','to','be','a','happy','person.'],
+   audio:'assets/audio/life-3.mp3'}
+];
+document.getElementById('sentBox').innerHTML = SENT.map(function(d,i){
+  return '<div class="card dcard" data-d="'+i+'"><div class="dhead"><span class="qnum">'+(i+1)+'</span><span class="pattern">'+d.pattern+'</span><span class="pattern-zh tc">'+d.patternZh+'</span>'
+    + '<button class="playbtn tri" data-audio="assets/audio/sent-pattern-'+(i+1)+'.mp3" aria-label="Listen">▶</button></div>'
+    + '<div class="dtop"><img class="dimg" src="'+d.img+'" alt="'+d.alt+'"><div class="dmain">'
+    + '<span class="dtag tc">例子</span>'
+    + '<div class="rowflex"><p class="dexample" style="flex:1;min-width:220px">'+d.exHtml+'</p>'
+    + '<button class="playbtn tri" data-audio="'+d.exAudio+'" aria-label="Listen">▶</button></div>'
+    + '</div></div>'
+    + '<div class="dex"><div style="flex:1;min-width:220px"><span class="dtag blue">Explanation</span>'
+    + '<p class="dexplain">'+d.explain+'</p></div></div>'
+    + '<div class="dtop dtry"><img class="dimg" src="'+d.tryImg+'" alt="'+d.tryAlt+'"><div class="dmain">'
+    + '<span class="dtag green">Try</span>'
+    + '<p class="dzh tc" style="margin-top:0">'+d.tryZh+'</p>'
+    + '<input class="answer-input try-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your translation">'
+    + '<div class="answer-actions"><button class="playbtn try-show" type="button" data-audio="'+d.audio+'">Show answer</button></div>'
+    + '<div class="model-answer try-model" hidden><p>'+d.words.join(' ')+'</p>'
+    + '<button class="playbtn tri" data-audio="'+d.audio+'" aria-label="Listen">▶</button></div>'
+    + '</div></div></div>';
+}).join('');
+document.querySelectorAll('.dcard .try-show').forEach(function(b){
+  b.addEventListener('click', function(){
+    b.closest('.dcard').querySelector('.try-model').hidden = false;
+  });
+});
+
+/* Part D life scenes: choose which of the three sentences fits */
+var SCENES = [
+  {q:'Mum is looking at old clothes. She asks how to <u class="g">deal with</u> <span class="gloss tc">（處理）</span> them. Which sentence should she say?',
+   img:'assets/sent/scene-clothes.webp', alt:'A mother holding up old clothes from a box while her two children look on',
+   opts:['I should <u class="g">throw away</u> <span class="gloss tc">（扔掉）</span> these old clothes.',
+         'What are we going to do with these old clothes?',
+         'I want you to <u class="g">throw away</u> <span class="gloss tc">（扔掉）</span> these old clothes.'],
+   a:1, audio:'assets/audio/scene-1.mp3'},
+  {q:'You have a test tomorrow. You tell <u class="g">yourself</u> <span class="gloss tc">（自己）</span> to study tonight. Which sentence should you say?',
+   img:'assets/sent/scene-test.webp', alt:'A girl at her desk at night, reminding herself to study for tomorrow’s test',
+   opts:['What are we going to do with the test?',
+         'I want you to study for the test tonight.',
+         'I should study for the test tonight.'],
+   a:2, audio:'assets/audio/scene-2.mp3'},
+  {q:'You ask your little brother to help you <u class="g">carry</u> <span class="gloss tc">（拿）</span> your school bag. Which sentence should you say?',
+   img:'assets/sent/scene-bag.webp', alt:'A girl with her arms full of books asking her little brother to help carry her school bag',
+   opts:['I want you to help me <u class="g">carry</u> <span class="gloss tc">（拿）</span> my school bag.',
+         'I should help you <u class="g">carry</u> <span class="gloss tc">（拿）</span> my school bag.',
+         'What are we going to do with my school bag?'],
+   a:0, audio:'assets/audio/scene-3.mp3'}
+];
+document.getElementById('sceneBox').innerHTML = SCENES.map(function(s,i){
+  return '<div class="card scenecard" data-s="'+i+'"><div class="scene-top">'
+    + '<img class="scene-img" src="'+s.img+'" alt="'+s.alt+'">'
+    + '<div><span class="qnum">'+(i+1)+'</span><p class="scene-zh">'+s.q+'</p></div></div>'
+    + '<div class="opts">'
+    + s.opts.map(function(o,oi){ return '<button class="opt" data-o="'+oi+'"><span class="letter">'+'ABC'[oi]+'</span><span>'+o+'</span></button>'; }).join('')
+    + '</div><div class="scene-listen" hidden><button class="playbtn tri" data-audio="'+s.audio+'" aria-label="Listen">▶</button></div></div>';
+}).join('');
+document.querySelectorAll('.scenecard').forEach(function(card){
+  var s = SCENES[+card.getAttribute('data-s')], tries = 0, done = false;
+  function finish(){
+    done = true;
+    card.querySelectorAll('.opt')[s.a].classList.add('right','pop');
+    card.querySelectorAll('.opt').forEach(function(o){ o.disabled = true; });
+    card.querySelector('.scene-listen').hidden = false;
+    playOne(s.audio);
+  }
+  card.querySelectorAll('.opt').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      if(done || opt.disabled) return;
+      if(+opt.getAttribute('data-o') === s.a){ finish(); return; }
+      tries++; opt.classList.add('wrong','shake'); opt.disabled = true;
+      if(tries >= 2) finish();
+    });
+  });
+});
+
+
+/* story translation toggle */
+var transToggle = document.getElementById('transToggle');
+transToggle.addEventListener('click', function(){
+  var on = transToggle.getAttribute('aria-checked') !== 'true';
+  transToggle.setAttribute('aria-checked', on ? 'true' : 'false');
+  document.getElementById('storyBody').classList.toggle('show-zh', on);
+});
+
+/* Part E open answer: starter + idea bank, no right or wrong */
+(function(){
+  var input = document.getElementById('eInput');
+  var starters = Array.prototype.slice.call(document.querySelectorAll('.estarter'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.echip'));
+  starters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var s = btn.getAttribute('data-s');
+      var v = input.value;
+      if(!v.trim()){ input.value = s; }
+      else if(/\s$/.test(v)){ input.value = v + s; }
+      else { input.value = v.replace(/\.+$/, '') + '. ' + s; }
+      input.focus();
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var w = chip.getAttribute('data-w');
+      var v = input.value;
+      if(!v.trim()){ input.value = w; }
+      else if(/\s$/.test(v)){ input.value = v + w; }
+      else if(/\band$/.test(v.trim())){ input.value = v + ' ' + w; }
+      else { input.value = v.replace(/\.+$/, '') + ' and ' + w; }
+      input.focus();
+    });
+  });
+  document.getElementById('showSamplesBtn').addEventListener('click', function(){
+    document.getElementById('eSamples').hidden = false;
+    playOne('assets/audio/parte-samples.mp3');
+  });
+})();
+
+</script>
+</body>
+</html>
