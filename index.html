@@ -1159,10 +1159,21 @@ body{background-color:#F8ECD2;background-image:
   background:linear-gradient(180deg,#A8502F,#7E3324);
   box-shadow:inset 0 1px 0 rgba(255,243,214,.5),0 4px 10px rgba(126,51,36,.30);
   text-shadow:0 1px 1px rgba(62,22,12,.4)}
+.listen-all-btn{margin-left:auto;min-height:52px;padding:9px 26px;font-size:21px;font-weight:800;border-radius:999px}
+.sline.playing{background:#FFF1DC}
+.line-img{width:196px;aspect-ratio:800/350;object-fit:cover;align-self:center}
+@media(max-width:640px){.line-img{width:min(240px,70vw);margin-left:48px}}
+.homework-link{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 22px;
+  background:#FFF9EC;border:2px solid #E0CB96;border-radius:16px;box-shadow:var(--shadow-sm);
+  color:#7E3324;font-size:clamp(21px,2.8vw,26px);font-weight:800;line-height:1.4;text-decoration:none}
+.homework-link:hover{background:#FBF0D2}
+.homework-link .yt-play{flex:none;width:42px;height:42px;border-radius:50%;background:#C0392B;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:17px;padding-left:3px}
 @media(max-width:560px){
   .speed-bar{gap:8px;padding:10px 12px}
   .speed-label{font-size:20px;margin-right:0}
   .speed-btn{flex:1;padding:9px 8px;font-size:21px}
+  .listen-all-btn{flex:1;margin-left:0}
 }
 
 /* ===== 播放按鈕縮小一半・貼住文字同一行；題目字體明顯大過選項 ===== */
@@ -1374,6 +1385,8 @@ body{background-color:#F8ECD2;background-image:
       <button type="button" class="speed-btn" data-rate="0.5" aria-pressed="false">0.5x</button>
       <button type="button" class="speed-btn active" data-rate="0.75" aria-pressed="true">0.75x</button>
       <button type="button" class="speed-btn" data-rate="1" aria-pressed="false">1x</button>
+      <button type="button" class="playbtn listen-all-btn" id="listenPlayAll">▶ Play all</button>
+      <button type="button" class="playbtn listen-all-btn" id="listenStop" hidden>■ Stop</button>
     </div>
     <div class="card" style="margin-bottom:0">
       <div id="watchLines"></div>
@@ -1450,9 +1463,9 @@ body{background-color:#F8ECD2;background-image:
     <div class="sec-head"><span class="sec-badge">Moral Lesson</span><h2>Be Humble and Grateful <span class="tc">謙虛感恩</span></h2></div>
     <div class="card">
       <div class="moral-row"><img src="assets/speak/parte.jpg" alt="Wukong hugging a pile of peaches and gold coins"><div class="moral-main"><p class="moral-en">Wukong was too <u class="g">proud</u> <span class="gloss tc">（驕傲）</span> and <u class="g">greedy</u> <span class="gloss tc">（貪心）</span>. He wanted more and more.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-1.mp3" aria-label="Listen">▶</button></div>
-      <div class="moral-row"><img src="assets/scene11.jpg" alt="Wukong leaping out of Laozi’s large pot and causing trouble"><div class="moral-main"><p class="moral-en">He made <u class="g">trouble</u> <span class="gloss tc">（麻煩）</span> for others. He hurt others’ <u class="g">feelings</u> <span class="gloss tc">（感受）</span>.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-2.mp3" aria-label="Listen">▶</button></div>
+      <div class="moral-row"><img src="assets/scene11.jpg" alt="Wukong leaping out of Laozi’s large pot and causing trouble"><div class="moral-main"><p class="moral-en">He made <u class="g">trouble</u> <span class="gloss tc">（麻煩）</span> for others. He hurt others’ feelings.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-2.mp3" aria-label="Listen">▶</button></div>
       <div class="moral-row"><img src="assets/sent/hid.jpg" alt="The Jade Emperor and two gods hiding full-body behind pillars and curtains indoors"><div class="moral-main"><p class="moral-en">Proud and greedy people may <u class="g">lose</u> <span class="gloss tc">（失去）</span> their friends.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-3.mp3" aria-label="Listen">▶</button></div>
-      <div class="moral-row" style="margin-bottom:0"><img src="assets/sent/life-help.jpg" alt="A classmate helping to carry a stack of books"><div class="moral-main"><p class="moral-en">We should be <u class="g">humble</u> <span class="gloss tc">（謙虛）</span> and <u class="g">grateful</u> <span class="gloss tc">（感恩）</span>. <u class="g">Share</u> <span class="gloss tc">（分享）</span> with others. Say thank you.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-4.mp3" aria-label="Listen">▶</button></div>
+      <div class="moral-row" style="margin-bottom:0"><img src="assets/sent/life-help.jpg" alt="A classmate helping to carry a stack of books"><div class="moral-main"><p class="moral-en">We should be <u class="g">humble</u> <span class="gloss tc">（謙虛）</span> and <u class="g">grateful</u> <span class="gloss tc">（感恩）</span>. Share with others. Say thank you.</p></div><button class="playbtn tri" data-audio="assets/audio/moral-4.mp3" aria-label="Listen">▶</button></div>
     </div>
     <div class="life-grid">
       <div class="life-card"><img src="assets/parte/share-toys.jpg" alt="Children happily sharing toy blocks and a toy car"><div class="life-sent-row"><p class="life-sent">Share your toys.</p><button class="playbtn tri" data-audio="assets/audio/moral-life-1.mp3" aria-label="Listen">▶</button></div></div>
@@ -1511,6 +1524,7 @@ body{background-color:#F8ECD2;background-image:
       <p><strong>Homework:</strong> Search “Journey to the West Ep. 11” on YouTube or Bilibili. Watch it and read aloud several times at home.</p>
       <button class="playbtn tri" data-audio="assets/audio/homework.mp3" aria-label="Listen">▶</button>
     </div>
+    <a class="homework-link" href="https://www.youtube.com/watch?v=mzUU4AmmPg4" target="_blank" rel="noopener"><span class="yt-play" aria-hidden="true">▶</span><span>Watch on YouTube: Journey to the West Ep. 11</span></a>
   </section>
 </div>
 
@@ -1539,6 +1553,7 @@ function setRate(rate){
 function playOne(src, onEnd, rate){
   queue = [];
   listeningNow = (rate != null);
+  player.onerror = null;
   player.onended = function(){ listeningNow = false; if(onEnd) onEnd(); };
   player.src = src;
   setRate(listeningNow ? rate : 1);
@@ -1549,10 +1564,13 @@ function playSeq(list, onEach, onDone, rate){
   queue = list.slice();
   listeningNow = (rate != null);
   function next(){
-    if(!queue.length){ listeningNow = false; if(onDone) onDone(); return; }
+    if(!queue.length){ listeningNow = false; player.onerror = null; if(onDone) onDone(); return; }
     var item = queue.shift();
+    var advanced = false;
+    function advance(){ if(advanced) return; advanced = true; next(); }
     if(onEach) onEach(item);
-    player.onended = next;
+    player.onended = advance;
+    player.onerror = advance;
     player.src = item.src || item;
     setRate(listeningNow ? listenRate : 1);
     var p = player.play();
@@ -1560,7 +1578,7 @@ function playSeq(list, onEach, onDone, rate){
   }
   next();
 }
-function stopAudio(){ queue = []; listeningNow = false; player.pause(); player.onended = null; }
+function stopAudio(){ queue = []; listeningNow = false; player.onerror = null; player.onended = null; player.pause(); }
 document.querySelectorAll('.speed-btn').forEach(function(btn){
   btn.addEventListener('click', function(){
     listenRate = parseFloat(btn.getAttribute('data-rate'));
@@ -1584,6 +1602,7 @@ tabs.forEach(function(t){
   t.addEventListener('click', function(){
     stopAudio();
     if(window.resetShadow) resetShadow();
+    if(window.resetListenAll) resetListenAll();
     if(t.getAttribute('data-view') !== 'video'){
       var vid = document.getElementById('storyVideo');
       if(vid && vid.contentWindow) vid.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
@@ -1666,12 +1685,11 @@ function clearGameTimer(){
 }
 function leaveGame(){ clearGameTimer(); }
 function enterGame(){
+  /* entering the Vocab Game tab never plays audio by itself:
+     the teacher presses Listen for the first question */
   if(!game.started){ startRound(1); return; }
   if(!game.finished && game.locked && !game.timer){
     game.timer = setTimeout(nextQuestion, 2200);
-  } else if(!game.finished && !game.locked && game.current){
-    var word = game.current;
-    setTimeout(function(){ playOne(word.word); }, 350);
   }
 }
 function startRound(r){
@@ -1684,7 +1702,9 @@ function startRound(r){
   });
   document.getElementById('gameDone').hidden = true;
   document.getElementById('gamePlay').style.display = '';
-  renderQuestion(true);
+  /* first question of a round: no autoplay, teacher presses Listen;
+     later questions autoplay when Next is clicked */
+  renderQuestion(false);
 }
 function renderQuestion(autoplay){
   clearGameTimer();
@@ -1916,12 +1936,27 @@ var BLANKS = {
   15:{n:5, ans:'potion', pre:'‘I have an idea,’ said Laozi. ‘I’ll put him in the large pot I use for making ', post:'s. Maybe we can burn him up slowly.’'}
 };
 var OPTIONS10 = ['flame','temple','diamond','smash','lightning','outrage','shattered','glow','potion','figure'];
-var LINE_IMG = {
-  5:{src:'assets/vocab/ch11-1.jpg', alt:'The swords shattered'},
-  8:{src:'assets/vocab/ch11-5.jpg', alt:'Balls of flame'},
-  13:{src:'assets/vocab/ch11-7.jpg', alt:'Lightning bolts'},
-  15:{src:'assets/vocab/ch11-9.jpg', alt:'Laozi’s large potion pot'}
-};
+/* one video still per line (subtitles cropped out) */
+var LINE_ALT = [
+  'Erlang carrying tied-up Wukong',
+  'Soldiers pointing spears at Wukong in the courtyard',
+  'Soldiers tying Wukong to a pillar with chains',
+  'Swords striking Wukong on the head',
+  'Soldiers shocked as their swords hit Wukong',
+  'The swords shattered on Wukong’s head',
+  'Wukong laughing',
+  'The Jade Emperor talking to a messenger',
+  'The fire gods throwing balls of flame',
+  'The courtyard filled with smoke',
+  'Wukong unburned after the smoke cleared',
+  'Wukong laughing in the chains',
+  'The thunder gods entering the courtyard',
+  'Lightning bolts shooting toward Wukong',
+  'Wukong unharmed by the lightning',
+  'Laozi thinking of an idea beside his large pot',
+  'Soldiers bringing Wukong into a room in Laozi’s palace',
+  'A large pot in the middle of the room'
+];
 document.getElementById('watchLines').innerHTML = LINES.map(function(l,i){
   var b = BLANKS[i];
   var html = l.html;
@@ -1930,7 +1965,7 @@ document.getElementById('watchLines').innerHTML = LINES.map(function(l,i){
     html = b.pre + '<span class="blank" data-ans="'+b.ans+'" data-i="'+i+'"><span class="bnum">'+b.n+'.</span></span>' + b.post
       + '<span class="bopts">' + opts.map(function(w){ return '<button class="chip bopt" data-w="'+w+'">'+w+'</button>'; }).join('') + '</span>';
   }
-  var img = LINE_IMG[i] ? '<img class="line-img" src="'+LINE_IMG[i].src+'" alt="'+LINE_IMG[i].alt+'">' : '';
+  var img = '<img class="line-img" src="assets/listen/line-' + String(i+1).padStart(2,'0') + '.jpg" alt="'+LINE_ALT[i]+'">';
   return '<div class="sline" data-i="'+i+'"><button class="spk" aria-label="play">▶</button><span class="stext">'+html+'</span>' + img
     + '</div>';
 }).join('');
@@ -1938,8 +1973,35 @@ document.querySelectorAll('.sline').forEach(function(el){
   el.addEventListener('click', function(e){
     if(e.target.closest('.blank,.bopt')) return;
     var i = +el.getAttribute('data-i');
+    resetListenAll(); resetShadow();
     playOne(lineAudio(i), null, listenRate);
   });
+});
+
+/* Play all (Part C top, beside Speed): all 18 lines in order at the chosen
+   speed, current line highlighted; works before the blanks are filled. */
+function resetListenAll(){
+  document.querySelectorAll('#watchLines .sline.playing').forEach(function(el){ el.classList.remove('playing'); });
+  document.getElementById('listenStop').hidden = true;
+  document.getElementById('listenPlayAll').hidden = false;
+}
+window.resetListenAll = resetListenAll;
+function markListen(i){
+  document.querySelectorAll('#watchLines .sline').forEach(function(el){
+    el.classList.toggle('playing', +el.getAttribute('data-i') === i);
+  });
+  var cur = document.querySelector('#watchLines .sline.playing');
+  if(cur) cur.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+document.getElementById('listenPlayAll').addEventListener('click', function(){
+  resetShadow();
+  document.getElementById('listenPlayAll').hidden = true;
+  document.getElementById('listenStop').hidden = false;
+  var items = LINES.map(function(l,i){ return {src:lineAudio(i), i:i}; });
+  playSeq(items, function(item){ markListen(item.i); }, resetListenAll, listenRate);
+});
+document.getElementById('listenStop').addEventListener('click', function(){
+  stopAudio(); resetListenAll();
 });
 
 /* shadowing: unlocked when all 5 blanks are done, then read line by line */
@@ -1966,11 +2028,13 @@ function markShadow(i){
 document.querySelectorAll('.shadow-line').forEach(function(el){
   el.addEventListener('click', function(){
     var i = +el.getAttribute('data-i');
+    resetListenAll();
     resetShadow(); markShadow(i);
     playOne(lineAudio(i), resetShadow, listenRate);
   });
 });
 document.getElementById('shadowPlayAll').addEventListener('click', function(){
+  resetListenAll();
   document.getElementById('shadowPlayAll').hidden = true;
   document.getElementById('shadowStop').hidden = false;
   var items = LINES.map(function(l,i){ return {src:lineAudio(i), i:i}; });
@@ -2012,7 +2076,7 @@ var MCQ = [
    opts:['The <u class="g">Dragon King</u> <span class="gloss tc">（龍王）</span>','Erlang','<u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span>','The <u class="g">Moon Lady</u> <span class="gloss tc">（月亮仙子）</span>'],
    a:2, qaAudio:'assets/audio/quiz-qa-7.mp3', img:'assets/quiz/q7.jpg', alt:'The worried Jade Emperor watching Wukong leap out of the broken pot', tag:'Q7'},
   {q:'What did Wukong want to do when he saw <u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span>?',
-   opts:['Say sorry to the Jade Emperor','Tell the Jade Emperor to leave. He wanted to be the <u class="g">king</u> <span class="gloss tc">（國王）</span> of Heaven.','Go back to Flower-Fruit Mountain','Ask <u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span> for more peaches'],
+   opts:['Say sorry to the Jade Emperor','Tell the Jade Emperor to leave. He wanted to be the king of Heaven.','Go back to Flower-Fruit Mountain','Ask <u class="g">Buddha</u> <span class="gloss tc">（佛祖）</span> for more peaches 🍑'],
    a:1, qaAudio:'assets/audio/quiz-qa-8.mp3', img:'assets/quiz/q8.jpg', alt:'Wukong talking to Buddha in a temple courtyard', tag:'Q8'}
 ];
 function plainText(html){
@@ -2105,7 +2169,7 @@ var SENT = [
   {pattern:'What are we going to do with …?', patternZh:'我們該怎麼處置……？',
    exHtml:'<span class="core">What are we going to do with</span> the monkey?', exAudio:'assets/audio/sent-3.mp3',
    img:'assets/speak/e3.jpg', alt:'Laozi and the Jade Emperor looking puzzled beside smiling Wukong',
-   explain:'<span class="core">with</span> <span class="tc">後面加人或東西。</span>',
+   explain:'Put a person or a thing after <span class="core">with</span>.',
    tryZh:'我們該怎麼處置這些舊玩具？',
    tryImg:'assets/sent/try-toys.webp', tryAlt:'A teacher and two children looking at a box of old toys in the classroom',
    words:['What','are','we','going','to','do','with','these','old','toys?'],
@@ -2113,7 +2177,7 @@ var SENT = [
   {pattern:'I should …', patternZh:'我應該……',
    exHtml:'<span class="core">I should</span> be the ruler of Heaven.', exAudio:'assets/audio/sent-5.mp3',
    img:'assets/speak/e2.jpg', alt:'Wukong pointing up at the Heaven palace',
-   explain:'<span class="tc">‘我應該……’</span> <span class="core">should</span> <span class="tc">後面加動詞。</span>',
+   explain:'Put a verb after <span class="core">should</span>.',
    tryZh:'我應該努力學習，也應該早點睡覺。',
    tryImg:'assets/sent/try-study.webp', tryAlt:'A girl studying at her desk in the evening, with her bed beside her',
    words:['I','should','study','hard','and','go','to','bed','early.'],
@@ -2121,7 +2185,7 @@ var SENT = [
   {pattern:'I want you to …', patternZh:'我想要你……',
    exHtml:'<span class="core">I want you to</span> leave.', exAudio:'assets/audio/sent-6.mp3',
    img:'assets/sent/leave.jpg', alt:'Wukong pointing at the open door while the Jade Emperor looks worried',
-   explain:'<span class="tc">‘我想要你……’</span> <span class="core">to</span> <span class="tc">後面加動詞。</span>',
+   explain:'Put a verb after <span class="core">to</span>.',
    tryZh:'我想要你成為一個快樂的人。',
    tryImg:'assets/sent/try-honest.webp', tryAlt:'A mother talking gently to her son, who nods with his hand on his heart',
    words:['I','want','you','to','be','a','happy','person.'],
@@ -2160,7 +2224,7 @@ var SCENES = [
          'What are we going to do with these old clothes?',
          'I want you to <u class="g">throw away</u> <span class="gloss tc">（扔掉）</span> these old clothes.'],
    a:1, audio:'assets/audio/scene-1.mp3'},
-  {q:'You have a test tomorrow. You tell <u class="g">yourself</u> <span class="gloss tc">（自己）</span> to study tonight. Which sentence should you say?',
+  {q:'You have a test tomorrow. You tell yourself to study tonight. Which sentence should you say?',
    img:'assets/sent/scene-test.webp', alt:'A girl at her desk at night, reminding herself to study for tomorrow’s test',
    opts:['What are we going to do with the test?',
          'I want you to study for the test tonight.',
