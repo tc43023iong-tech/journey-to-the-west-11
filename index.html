@@ -1293,6 +1293,25 @@ body{background-color:#F8ECD2;background-image:
   <section class="view" id="view-game">
     <div class="sec-head"><span class="sec-badge">Game</span><h2>Vocab Game</h2></div>
     <div class="card">
+      <div class="game-top" style="margin-bottom:0">
+        <h3 class="match-title">Match the words</h3>
+        <div class="round-btns">
+          <button class="mgroupbtn active" data-group="1">Group 1</button>
+          <button class="mgroupbtn" data-group="2">Group 2</button>
+        </div>
+        <div class="game-meta"><span class="gscore" id="matchScore">★ 0 / 5</span></div>
+      </div>
+      <div class="mwords" id="matchWords"></div>
+      <div class="mgrid" id="matchGrid"></div>
+      <div class="match-done" id="matchDone" hidden>
+        <div class="done-stars" id="matchStars"></div>
+        <div class="done-btns" style="margin-bottom:0">
+          <button class="playbtn listen-big" id="matchAgain">▶ Play again</button>
+          <button class="playbtn listen-big" id="matchNextGroup" style="background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);outline-color:var(--gold-light);text-shadow:none"></button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
       <div class="game-top">
         <div class="round-btns">
           <button class="roundbtn active" data-round="1">Round 1</button>
@@ -1319,25 +1338,6 @@ body{background-color:#F8ECD2;background-image:
           <button class="playbtn listen-big" id="gameNextRound" style="background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);outline-color:var(--gold-light);text-shadow:none"></button>
         </div>
         <div class="review-grid" id="gameReview"></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="game-top" style="margin-bottom:0">
-        <h3 class="match-title">Match the words</h3>
-        <div class="round-btns">
-          <button class="mgroupbtn active" data-group="1">Group 1</button>
-          <button class="mgroupbtn" data-group="2">Group 2</button>
-        </div>
-        <div class="game-meta"><span class="gscore" id="matchScore">★ 0 / 5</span></div>
-      </div>
-      <div class="mwords" id="matchWords"></div>
-      <div class="mgrid" id="matchGrid"></div>
-      <div class="match-done" id="matchDone" hidden>
-        <div class="done-stars" id="matchStars"></div>
-        <div class="done-btns" style="margin-bottom:0">
-          <button class="playbtn listen-big" id="matchAgain">▶ Play again</button>
-          <button class="playbtn listen-big" id="matchNextGroup" style="background:linear-gradient(180deg,#FCF6E3,#F3E7C6);color:var(--green-deep);border-color:var(--gold);outline-color:var(--gold-light);text-shadow:none"></button>
-        </div>
       </div>
     </div>
   </section>
